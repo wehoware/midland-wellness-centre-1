@@ -102,7 +102,20 @@
   }
 }
 
+/* Hero heading — the h1 carries the template's original h2 hero styles */
+.banner-style-two .content-box h1 {
+  position: relative;
+  display: block;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--title-color, #101a30);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 /* Staggered text animations */
+.banner-animated .content-box h1,
 .banner-animated .content-box h2 {
   animation: textReveal 1s ease-out 0.2s both, textGlow 4s ease-in-out 1.5s infinite;
 }
@@ -190,5 +203,65 @@
 
 .banner-animated .doctors-list span {
   animation: fadeInUp 0.5s ease-out 1.5s both;
+}
+
+/* Mobile hero image — hidden on desktop (bg-layer covers it there) */
+.banner-style-two .mobile-hero-image {
+  display: none;
+}
+
+/* ---- Mobile / tablet hero layout ---- */
+@media (max-width: 991px) {
+  .banner-style-two {
+    padding: 45px 0px 60px 0px;
+  }
+
+  .banner-style-two .bg-layer {
+    display: none !important;
+  }
+
+  .banner-style-two .content-box {
+    max-width: 100%;
+  }
+
+  .banner-style-two .mobile-hero-image {
+    display: block;
+    margin: 22px 0px 28px 0px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(16, 26, 48, 0.12);
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+  }
+
+  .banner-style-two .content-box .lower-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .banner-style-two .content-box .lower-box .btn-box {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .banner-style-two .content-box .lower-box .btn-box a {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .banner-style-two .content-box .lower-box .doctors-list {
+    margin-left: 0;
+  }
+
+  .banner-style-two .content-box p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-style-two .content-box h1 {
+    font-size: 29px;
+    line-height: 1.3;
+  }
 }
 

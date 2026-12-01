@@ -1,0 +1,301 @@
+- generic [active] [ref=f24e1]:
+  - generic [ref=f24e3]:
+    - banner [ref=f24e4]:
+      - generic [ref=f24e7]:
+        - list [ref=f24e8]:
+          - listitem [ref=f24e9]:
+            - generic [ref=f24e10]: 
+            - link "info@midlandwellnesscentre.com" [ref=f24e11] [cursor=pointer]:
+              - /url: mailto:info@midlandwellnesscentre.com
+          - listitem [ref=f24e12]:
+            - generic [ref=f24e13]: 
+            - link "Pay your bill" [ref=f24e14] [cursor=pointer]:
+              - /url: /appointments
+          - listitem [ref=f24e15]:
+            - generic [ref=f24e16]: 
+            - text: "Open Hours: Mon, Wed, Fri: 10AM-6PM | Tue, Thu: 10AM-7PM | Sat: 10AM-2PM | Sun: Closed"
+        - list [ref=f24e17]:
+          - listitem [ref=f24e18]:
+            - link "" [ref=f24e19] [cursor=pointer]:
+              - /url: https://www.instagram.com/p/DaEoYrBhgkQ/?igsh=NGdlcGU3eXhtZTN0
+      - generic [ref=f24e23]:
+        - figure [ref=f24e25]:
+          - link [ref=f24e26] [cursor=pointer]:
+            - /url: /
+            - img "Logo Image" [ref=f24e27]
+        - navigation [ref=f24e29]:
+          - list [ref=f24e31]:
+            - listitem [ref=f24e32]:
+              - link "Home" [ref=f24e33] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f24e34]:
+              - link "Our Services" [ref=f24e35] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f24e36]:
+              - link "About Us" [ref=f24e37] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f24e38]:
+              - link "Contact Us" [ref=f24e39] [cursor=pointer]:
+                - /url: /contact-us
+            - listitem [ref=f24e40]:
+              - link "Blog" [ref=f24e41] [cursor=pointer]:
+                - /url: /blog
+        - generic [ref=f24e42]:
+          - generic [ref=f24e43]:
+            - img "Icon Image" [ref=f24e45]
+            - generic [ref=f24e46]: Emergency Call
+            - heading [level=6] [ref=f24e47]:
+              - link "+1 416-261-7246" [ref=f24e48] [cursor=pointer]:
+                - /url: tel:+1 416-261-7246
+          - link "Appointment" [ref=f24e50] [cursor=pointer]:
+            - /url: /appointments
+    - generic [ref=f24e54]:
+      - heading "Wellness Centre in Scarborough for Pain Relief & Recovery" [level=1] [ref=f24e55]
+      - paragraph [ref=f24e56]: Struggling with pain or mobility issues? Visit a trusted wellness centre in Scarborough offering expert physiotherapy, chiropractic care, massage therapy, and rehabilitation services. Our team focuses on personalised treatments to help you recover faster, reduce pain, and regain strength. Start your journey to better health today with advanced care designed for long-term results.
+      - generic [ref=f24e57]:
+        - generic [ref=f24e58]:
+          - link "Book Appointment" [ref=f24e59] [cursor=pointer]:
+            - /url: /appointments
+          - link "Call Now" [ref=f24e61] [cursor=pointer]:
+            - /url: tel:+1 416-261-7246
+        - generic [ref=f24e63]:
+          - list [ref=f24e64]:
+            - listitem [ref=f24e65]:
+              - img "Doctor at Midland Wellness Centre" [ref=f24e66]
+            - listitem [ref=f24e67]:
+              - img "Doctor at Midland Wellness Centre" [ref=f24e68]
+            - listitem [ref=f24e69]:
+              - img "Doctor at Midland Wellness Centre" [ref=f24e70]
+            - listitem [ref=f24e71]:
+              - img "Doctor at Midland Wellness Centre" [ref=f24e72]
+          - heading "30+" [level=3] [ref=f24e73]
+          - generic [ref=f24e74]: Years of Expert Care
+      - generic [ref=f24e75]:
+        - heading "\"Are You Still in Pain?\"" [level=3] [ref=f24e76]
+        - paragraph [ref=f24e77]: Are you still dealing with chronic pain, injuries, or mobility problems? At our wellness centre in Scarborough, we provide advanced, non-invasive treatments to help you feel better and move freely again. Whether it's back pain, sports injury, or joint discomfort, our experienced team is ready to help you recover.
+        - paragraph [ref=f24e78]: We focus on identifying the root cause of your condition and creating personalised treatment plans. Our goal is not just temporary relief but long-term healing and improved quality of life.
+    - generic [ref=f24e81]:
+      - generic [ref=f24e82]:
+        - heading "Our Medical Services" [level=2] [ref=f24e83]
+        - paragraph [ref=f24e84]: Expert care for your health and wellness.
+      - generic [ref=f24e85]:
+        - generic [ref=f24e88]:
+          - figure [ref=f24e89]:
+            - img "Physiotherapy at Midland Wellness Centre" [ref=f24e90]
+          - generic [ref=f24e92]:
+            - generic [ref=f24e93]: 
+            - heading [level=3] [ref=f24e95]:
+              - link "Physiotherapy" [ref=f24e96] [cursor=pointer]:
+                - /url: /services/physiotherapy
+            - paragraph [ref=f24e97]: Customised rehabilitation for injury recovery, pain relief, and improved mobility.
+        - generic [ref=f24e100]:
+          - figure [ref=f24e101]:
+            - img "Massage Therapy at Midland Wellness Centre" [ref=f24e102]
+          - generic [ref=f24e104]:
+            - generic [ref=f24e105]: 
+            - heading [level=3] [ref=f24e107]:
+              - link "Massage Therapy" [ref=f24e108] [cursor=pointer]:
+                - /url: /services/massage-therapy
+            - paragraph [ref=f24e109]: Relieves muscle tension, reduces stress, and improves circulation.
+        - generic [ref=f24e112]:
+          - figure [ref=f24e113]:
+            - img "Electrotherapy at Midland Wellness Centre" [ref=f24e114]
+          - generic [ref=f24e116]:
+            - generic [ref=f24e117]: 
+            - heading [level=3] [ref=f24e119]:
+              - link "Electrotherapy" [ref=f24e120] [cursor=pointer]:
+                - /url: /services/electrotherapy
+            - paragraph [ref=f24e121]: Electrical stimulation to reduce pain and accelerate recovery.
+        - generic [ref=f24e124]:
+          - figure [ref=f24e125]:
+            - img "Kinesio Taping at Midland Wellness Centre" [ref=f24e126]
+          - generic [ref=f24e128]:
+            - generic [ref=f24e129]: 
+            - heading [level=3] [ref=f24e131]:
+              - link "Kinesio Taping" [ref=f24e132] [cursor=pointer]:
+                - /url: /services/kinesio-taping
+            - paragraph [ref=f24e133]: Supports muscles and joints for natural movement during recovery.
+        - generic [ref=f24e136]:
+          - figure [ref=f24e137]:
+            - img "Custom Orthotics at Midland Wellness Centre" [ref=f24e138]
+          - generic [ref=f24e140]:
+            - generic [ref=f24e141]: 
+            - heading [level=3] [ref=f24e143]:
+              - link "Custom Orthotics" [ref=f24e144] [cursor=pointer]:
+                - /url: /services/orthotics
+            - paragraph [ref=f24e145]: Corrects foot alignment, improves posture, and reduces joint pain.
+        - generic [ref=f24e148]:
+          - figure [ref=f24e149]:
+            - img "Chiropractic Care at Midland Wellness Centre" [ref=f24e150]
+          - generic [ref=f24e152]:
+            - generic [ref=f24e153]: 
+            - heading [level=3] [ref=f24e155]:
+              - link "Chiropractic Care" [ref=f24e156] [cursor=pointer]:
+                - /url: /services/chiropractic-adjustments
+            - paragraph [ref=f24e157]: Improves spinal alignment and reduces pain naturally.
+      - link "Our Services" [ref=f24e159] [cursor=pointer]:
+        - /url: /services
+    - generic [ref=f24e161]:
+      - generic [ref=f24e162]:
+        - generic [ref=f24e163]: About Us
+        - heading [level=2] [ref=f24e164]:
+          - text: Your Wellness, Our
+          - emphasis [ref=f24e165]: Mission
+      - generic [ref=f24e172]:
+        - generic [ref=f24e174]:
+          - heading "Compassion" [level=3] [ref=f24e178]
+          - paragraph [ref=f24e179]: Care that listens, heals, and empowers.
+        - generic [ref=f24e181]:
+          - heading "Expertise" [level=3] [ref=f24e185]
+          - paragraph [ref=f24e186]: 30+ years of specialized clinical excellence.
+        - generic [ref=f24e188]:
+          - heading "Wellness" [level=3] [ref=f24e192]
+          - paragraph [ref=f24e193]: Holistic treatments for body, mind, and spirit.
+      - generic [ref=f24e196]:
+        - generic [ref=f24e197]:
+          - generic [ref=f24e198]: "0"
+          - generic [ref=f24e199]: +
+          - generic [ref=f24e200]: Years Experience
+        - generic [ref=f24e202]:
+          - generic [ref=f24e203]: "0"
+          - generic [ref=f24e204]: k+
+          - generic [ref=f24e205]: Patients Treated
+        - generic [ref=f24e207]:
+          - generic [ref=f24e208]: "0"
+          - generic [ref=f24e209]: "%"
+          - generic [ref=f24e210]: Dedicated Care
+    - generic [ref=f24e211]:
+      - figure [ref=f24e212]:
+        - img "Midland Wellness Centre" [ref=f24e213]
+      - generic [ref=f24e217]:
+        - generic [ref=f24e219]:
+          - generic [ref=f24e220]: Why Choose Our Wellness Centre
+          - heading "Choosing the right clinic is essential for effective recovery" [level=2] [ref=f24e221]
+          - paragraph [ref=f24e222]: Our wellness centre in Scarborough is trusted for delivering high-quality care and long-term results. We focus on personalized treatment plans, advanced technology, and a holistic approach to healing.
+        - generic [ref=f24e224]:
+          - generic [ref=f24e227]:
+            - generic [ref=f24e228]:
+              - generic [ref=f24e229]: 
+              - generic [ref=f24e231]: "01"
+            - heading "Experienced Healthcare Professionals" [level=3] [ref=f24e232]
+            - paragraph [ref=f24e233]: Our team uses advanced techniques and continuous training to provide safe and effective treatments for all patients.
+          - generic [ref=f24e236]:
+            - generic [ref=f24e237]:
+              - generic [ref=f24e238]: 
+              - generic [ref=f24e240]: "02"
+            - heading "Personalised Treatment Plans" [level=3] [ref=f24e241]
+            - paragraph [ref=f24e242]: Every treatment is tailored to your specific condition and goals, ensuring faster recovery and better outcomes.
+          - generic [ref=f24e245]:
+            - generic [ref=f24e246]:
+              - generic [ref=f24e247]: 
+              - generic [ref=f24e249]: "03"
+            - heading "Advanced Technology & Techniques" [level=3] [ref=f24e250]
+            - paragraph [ref=f24e251]: We use modern equipment and evidence-based therapies to deliver optimal results and improved patient experience.
+          - generic [ref=f24e254]:
+            - generic [ref=f24e255]:
+              - generic [ref=f24e256]: 
+              - generic [ref=f24e258]: "04"
+            - heading "Holistic Approach to Healing" [level=3] [ref=f24e259]
+            - paragraph [ref=f24e260]: Our treatments focus on long-term wellness, not just symptom relief, ensuring sustainable health improvements.
+    - generic [ref=f24e262]:
+      - generic [ref=f24e263]:
+        - generic [ref=f24e264]: How It Works
+        - heading "How it helps you to keep healthy" [level=2] [ref=f24e265]
+        - paragraph [ref=f24e266]: Keeping healthy is important for a happy and active life.Regular exercise, eating nutritious food, drinking enough water, and getting proper sleep help the body stay strong and prevent diseases. A healthy lifestyle also improves mental well-being, increases energy levels, and helps you focus better on daily activities. Staying healthy allows you to enjoy life and achieve your goals more effectively.
+      - generic [ref=f24e269]:
+        - link "01 Get Appointment On the other hand, we denounce with righteous indignation." [ref=f24e271] [cursor=pointer]:
+          - /url: /appointments
+          - generic [ref=f24e273]:
+            - generic [ref=f24e274]:
+              - figure [ref=f24e275]:
+                - img "Midland Wellness Centre step illustration" [ref=f24e276]
+              - generic [ref=f24e277]: "01"
+            - generic [ref=f24e278]:
+              - heading "Get Appointment" [level=3] [ref=f24e279]
+              - paragraph [ref=f24e280]: On the other hand, we denounce with righteous indignation.
+        - link "02 Start Check-Up On the other hand, we denounce with righteous indignation." [ref=f24e282] [cursor=pointer]:
+          - /url: /appointments
+          - generic [ref=f24e284]:
+            - generic [ref=f24e285]:
+              - figure [ref=f24e286]:
+                - img "Midland Wellness Centre step illustration" [ref=f24e287]
+              - generic [ref=f24e288]: "02"
+            - generic [ref=f24e289]:
+              - heading "Start Check-Up" [level=3] [ref=f24e290]
+              - paragraph [ref=f24e291]: On the other hand, we denounce with righteous indignation.
+        - link "03 Enjoy Healthy Life On the other hand, we denounce with righteous indignation." [ref=f24e293] [cursor=pointer]:
+          - /url: /appointments
+          - generic [ref=f24e295]:
+            - generic [ref=f24e296]:
+              - figure [ref=f24e297]:
+                - img "Midland Wellness Centre step illustration" [ref=f24e298]
+              - generic [ref=f24e299]: "03"
+            - generic [ref=f24e300]:
+              - heading "Enjoy Healthy Life" [level=3] [ref=f24e301]
+              - paragraph [ref=f24e302]: On the other hand, we denounce with righteous indignation.
+    - generic [ref=f24e305]:
+      - generic [ref=f24e306]:
+        - heading "Book Your Appointment Today" [level=2] [ref=f24e307]
+        - paragraph [ref=f24e308]: Take the first step toward better health with a trusted wellness centre in Scarborough. Our team is ready to help you recover, heal, and achieve long-term wellness.
+        - generic [ref=f24e309]:
+          - img "Midland Wellness Centre illustration" [ref=f24e311]
+          - generic [ref=f24e312]:
+            - text: "Call Now:"
+            - link "+1 416-261-7246" [ref=f24e313] [cursor=pointer]:
+              - /url: tel:+1 416-261-7246
+            - text: "Fax: +1 416-261-9813Wellness centre near you - physiotherapy clinic Scarborough, chiropractor near me Scarborough, massage therapy near me"
+      - figure [ref=f24e314]:
+        - img "Midland Wellness Centre illustration" [ref=f24e315]
+    - contentinfo [ref=f24e316]:
+      - generic [ref=f24e323]:
+        - generic [ref=f24e325]:
+          - heading "About Us" [level=3] [ref=f24e327]
+          - generic [ref=f24e328]:
+            - paragraph [ref=f24e329]: To provide accessible and equitable healthcare for all individuals, regardless of their or socioeconomic status.
+            - list [ref=f24e330]:
+              - listitem [ref=f24e331]:
+                - link "" [ref=f24e332] [cursor=pointer]:
+                  - /url: https://www.instagram.com/p/DaEoYrBhgkQ/?igsh=NGdlcGU3eXhtZTN0
+        - generic [ref=f24e335]:
+          - heading "Links" [level=3] [ref=f24e337]
+          - list [ref=f24e339]:
+            - listitem [ref=f24e340]:
+              - link "About" [ref=f24e341] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f24e342]:
+              - link "Our Services" [ref=f24e343] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f24e344]:
+              - link "Appointments" [ref=f24e345] [cursor=pointer]:
+                - /url: /appointments
+            - listitem [ref=f24e346]:
+              - link "Our Team" [ref=f24e347] [cursor=pointer]:
+                - /url: /doctors
+            - listitem [ref=f24e348]:
+              - link "Contact Us" [ref=f24e349] [cursor=pointer]:
+                - /url: /contact-us
+        - generic [ref=f24e351]:
+          - heading "Services" [level=3] [ref=f24e353]
+          - list [ref=f24e355]:
+            - listitem [ref=f24e356]:
+              - link "View All Services" [ref=f24e357] [cursor=pointer]:
+                - /url: /services
+        - generic [ref=f24e359]:
+          - heading "Contacts" [level=3] [ref=f24e361]
+          - list [ref=f24e363]:
+            - listitem [ref=f24e364]:
+              - img "Email icon" [ref=f24e365]
+              - text: "Email:"
+              - link "info@midlandwellnesscentre.com" [ref=f24e366] [cursor=pointer]:
+                - /url: mailto:info@midlandwellnesscentre.com
+            - listitem [ref=f24e367]:
+              - text: "Call :"
+              - link "+1 416-261-7246" [ref=f24e368] [cursor=pointer]:
+                - /url: tel:+1 416-261-7246
+            - listitem [ref=f24e369]: "Fax : +1 416-261-9813"
+            - listitem [ref=f24e370]: 2555 Eglinton Ave. E, Scarborough, Ontario Canada, M1K 5J1
+      - paragraph [ref=f24e374]:
+        - link "Midland Wellness Centre" [ref=f24e375] [cursor=pointer]:
+          - /url: /
+        - text: © 2026 All Right Reserved | Powered by Wehoware
+  - alert [ref=f24e376]
