@@ -16,6 +16,24 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    // Short service slugs were live briefly before the CMS came online;
+    // the canonical slugs are the CMS ones (also used by the local fallback,
+    // so these targets exist in every build regardless of API state).
+    const shortSlugs = [
+      'physiotherapy',
+      'massage-therapy',
+      'electrotherapy',
+      'kinesio-taping',
+      'orthotics',
+      'chiropractic-adjustments',
+    ];
+    return shortSlugs.map((slug) => ({
+      source: `/services/${slug}`,
+      destination: `/services/${slug}-in-scarborough`,
+      permanent: true,
+    }));
+  },
 };
 
 module.exports = nextConfig;

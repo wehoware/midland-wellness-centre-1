@@ -1,4 +1,4 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://midlandwellnesscentre.com/api/public";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://www.app.wehoware.ca/api/public";
 const CLIENT_ID = "61132aab-628b-44db-ac60-455914ec31ba";
 
 export interface ServiceItem {
@@ -164,7 +164,9 @@ export async function fetchServiceBySlug(slug: string): Promise<ServiceDetail> {
 
     if (res.ok) {
       const json = await res.json();
-      const item = Array.isArray(json.data) ? json.data[0] : json.data || json;
+      const item = Array.isArray(json.data)
+        ? json.data[0]
+        : json.data || json.service || json;
       if (item && item.slug) {
         if (!item.service_schema && json.service_schema) item.service_schema = json.service_schema;
         if (!item.breadcrumb_schema && json.breadcrumb_schema) item.breadcrumb_schema = json.breadcrumb_schema;
