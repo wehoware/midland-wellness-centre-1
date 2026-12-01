@@ -113,7 +113,7 @@ export async function fetchServices(params?: {
   }
 
   const res = await fetch(`${API_BASE}/services?${searchParams.toString()}`, {
-    cache: "no-store",
+    next: { revalidate: 3600 },
   } as RequestInit);
 
   if (!res.ok) {
@@ -159,7 +159,7 @@ export async function fetchServiceBySlug(slug: string): Promise<ServiceDetail> {
   try {
     const res = await fetch(
       `${API_BASE}/services/${slug}?clientId=${CLIENT_ID}`,
-      { cache: "no-store" } as RequestInit
+      { next: { revalidate: 3600 } } as RequestInit
     );
 
     if (res.ok) {
@@ -179,7 +179,7 @@ export async function fetchServiceBySlug(slug: string): Promise<ServiceDetail> {
   // Fallback: fetch the full list and match by slug.
   const listRes = await fetch(
     `${API_BASE}/services?clientId=${CLIENT_ID}&limit=100`,
-    { cache: "no-store" } as RequestInit
+    { next: { revalidate: 3600 } } as RequestInit
   );
 
   if (!listRes.ok) {
@@ -212,7 +212,7 @@ export async function fetchServiceFaqs(slug: string): Promise<{
 }> {
   const res = await fetch(
     `${API_BASE}/services/${slug}/faqs?clientId=${CLIENT_ID}`,
-    { cache: "no-store" } as RequestInit
+    { next: { revalidate: 3600 } } as RequestInit
   );
 
   if (!res.ok) {
@@ -334,7 +334,7 @@ export async function fetchBlogs(params?: {
   }
 
   const res = await fetch(`${API_BASE}/blogs?${searchParams.toString()}`, {
-    cache: "no-store",
+    next: { revalidate: 3600 },
   } as RequestInit);
 
   if (!res.ok) {
@@ -380,7 +380,7 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
   try {
     const res = await fetch(
       `${API_BASE}/blogs/${slug}?clientId=${CLIENT_ID}`,
-      { cache: "no-store" } as RequestInit
+      { next: { revalidate: 3600 } } as RequestInit
     );
 
     if (res.ok) {
@@ -409,7 +409,7 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
   // Fallback: fetch the full list and match by slug.
   const listRes = await fetch(
     `${API_BASE}/blogs?clientId=${CLIENT_ID}&limit=100`,
-    { cache: "no-store" } as RequestInit
+    { next: { revalidate: 3600 } } as RequestInit
   );
 
   if (!listRes.ok) {
@@ -440,7 +440,7 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
 export async function fetchBlogCategories(): Promise<{ data: BlogCategory[] }> {
   const res = await fetch(
     `${API_BASE}/blogs/categories?clientId=${CLIENT_ID}`,
-    { cache: "no-store" } as RequestInit
+    { next: { revalidate: 3600 } } as RequestInit
   );
 
   if (!res.ok) {

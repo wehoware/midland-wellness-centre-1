@@ -7,6 +7,7 @@ export const metadata: Metadata = generateMetadata({
   title: "Portfolio Two | Midland Wellness Centre - Scarborough",
   description: "View our portfolio of successful treatments and patient care highlights at Midland Wellness Centre in Scarborough.",
   canonical: "/portfolio-2",
+  noindex: true,
 });
 
 export default function Portfolio_Page_Two() {

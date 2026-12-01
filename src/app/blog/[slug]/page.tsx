@@ -1,6 +1,7 @@
 import Layout from "../../../../components/layout/Layout";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Cta from "../../../../components/sections/home/Cta";
 import StickySidebar from "../../../../components/elements/StickySidebar";
 import { fetchBlogBySlug, fetchBlogs, BlogItem } from "@/lib/api";
@@ -35,9 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return genMeta({
       ...defaultSEO,
       title: "Blog | Midland Wellness Centre",
+      noindex: true,
     });
   }
 }
+
+// Only pre-generated slugs may render — anything else gets a real 404 at
+// the routing level. notFound() inside a dynamic page renders the 404 UI
+// but still answers 200 in production (Next.js limitation).
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   try {
@@ -53,38 +60,21 @@ export async function generateStaticParams() {
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
   let blog;
-  let error = false;
   let latestPosts: BlogItem[] = [];
 
   try {
     blog = await fetchBlogBySlug(slug);
   } catch {
-    error = true;
+    blog = null;
   }
+
+  if (!blog) notFound();
 
   try {
     const response = await fetchBlogs({ limit: 100 });
     latestPosts = response.data.filter((b) => b.slug !== slug).slice(0, 3);
   } catch {
     latestPosts = [];
-  }
-
-  if (error || !blog) {
-    return (
-      <div className="boxed_wrapper">
-        <Layout headerStyle={3} footerStyle={1} breadcrumbTitle="Blog Not Found">
-          <section className="sec-pad centred">
-            <div className="auto-container">
-              <h2>Blog post not found</h2>
-              <p>The article you are looking for does not exist.</p>
-              <Link href="/blog" className="theme-btn btn-one mt_30">
-                <span>Back to Blog</span>
-              </Link>
-            </div>
-          </section>
-        </Layout>
-      </div>
-    );
   }
 
   return (

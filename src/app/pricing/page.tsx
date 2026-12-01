@@ -8,6 +8,7 @@ export const metadata: Metadata = generateMetadata({
   description: "View our affordable pricing plans for physiotherapy, chiropractic care, massage therapy, and wellness services at Midland Wellness Centre in Scarborough.",
   keywords: "pricing, healthcare plans, physiotherapy cost, chiropractic pricing, massage therapy rates, scarborough healthcare pricing",
   canonical: "/pricing",
+  noindex: true,
 });
 
 export default function Portfolio_Page() {

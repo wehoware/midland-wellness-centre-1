@@ -23,7 +23,7 @@ interface FormData {
 }
 
 interface AppointmentFormProps {
-  onSubmit: (data: any) => void | Promise<void>;
+  onSubmit: (data: FormData) => void | Promise<void>;
   className?: string;
 }
 
@@ -43,16 +43,16 @@ export default function AppointmentForm({ onSubmit, className = "" }: Appointmen
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
-  // Generate time slots with mock availability
-  const generateTimeSlots = (date: string): TimeSlot[] => {
+  // Time slots aligned with clinic hours (10 AM - 7 PM)
+  const generateTimeSlots = (): TimeSlot[] => {
     const slots: TimeSlot[] = [
-      { time: "09:00", label: "9:00 AM", available: Math.random() > 0.3 },
-      { time: "10:00", label: "10:00 AM", available: Math.random() > 0.2 },
-      { time: "11:00", label: "11:00 AM", available: Math.random() > 0.4 },
-      { time: "14:00", label: "2:00 PM", available: Math.random() > 0.3 },
-      { time: "15:00", label: "3:00 PM", available: Math.random() > 0.2 },
-      { time: "16:00", label: "4:00 PM", available: Math.random() > 0.3 },
-      { time: "17:00", label: "5:00 PM", available: Math.random() > 0.5 },
+      { time: "10:00", label: "10:00 AM", available: true },
+      { time: "11:00", label: "11:00 AM", available: true },
+      { time: "14:00", label: "2:00 PM", available: true },
+      { time: "15:00", label: "3:00 PM", available: true },
+      { time: "16:00", label: "4:00 PM", available: true },
+      { time: "17:00", label: "5:00 PM", available: true },
+      { time: "18:00", label: "6:00 PM", available: true },
     ];
     return slots;
   };
@@ -63,7 +63,7 @@ export default function AppointmentForm({ onSubmit, className = "" }: Appointmen
       setIsLoadingSlots(true);
       // Simulate API call
       setTimeout(() => {
-        const slots = generateTimeSlots(values.preferredDate);
+        const slots = generateTimeSlots();
         setAvailableTimeSlots(slots);
         setIsLoadingSlots(false);
       }, 500);

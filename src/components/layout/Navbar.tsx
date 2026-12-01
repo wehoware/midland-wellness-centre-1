@@ -6,7 +6,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FiPhone, FiChevronDown, FiX } from "react-icons/fi";
 import { FiCalendar } from "react-icons/fi";
-import { SITE_CONFIG, NAVIGATION_ITEMS } from "@/constants";
+import { SITE_CONFIG, BUSINESS_HOURS, NAVIGATION_ITEMS } from "@/constants";
+import { formatBusinessHours } from "@/utils/formatting";
 import { ServiceItem } from "@/lib/api";
 import type { NavigationItem } from "@/types";
 import styles from "./Navbar.module.css";
@@ -94,7 +95,7 @@ export default function Navbar() {
             <span className={styles.topBarItem}>{SITE_CONFIG.address}</span>
           </div>
           <div className={styles.topBarRight}>
-            <span className={styles.topBarHours}>Mon–Sat: 9AM–7PM</span>
+            <span className={styles.topBarHours}>{formatBusinessHours(BUSINESS_HOURS)}</span>
           </div>
         </div>
       </div>

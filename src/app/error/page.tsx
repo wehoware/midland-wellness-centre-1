@@ -1,5 +1,13 @@
 import Layout from "../../../components/layout/Layout";
 import Link from "next/link";
+import { generateMetadata, defaultSEO } from "@/utils/metadata";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = generateMetadata({
+  ...defaultSEO,
+  title: "Page Not Found | Midland Wellness Centre",
+  noindex: true,
+});
 
 export default function Portfolio_Page() {
   return (

@@ -42,6 +42,7 @@ export function generateLocalBusinessSchema() {
     "name": "Midland Wellness Centre",
     "image": "https://midlandwellnesscentre.com/assets/images/header_logo.png",
     "telephone": "+1-416-261-7246",
+    "faxNumber": "+1-416-261-9813",
     "email": "info@midlandwellnesscentre.com",
     "address": {
       "@type": "PostalAddress",
@@ -53,12 +54,13 @@ export function generateLocalBusinessSchema() {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 43.7247,
-      "longitude": -79.2670
+      "latitude": 43.7343919,
+      "longitude": -79.2577933
     },
     "openingHours": [
-      "Mo-Fr 09:00-18:00",
-      "Sa 09:00-14:00",
+      "Mo,We,Fr 10:00-18:00",
+      "Tu,Th 10:00-19:00",
+      "Sa 10:00-14:00",
       "Su Closed"
     ],
     "priceRange": "$$",

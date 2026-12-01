@@ -1,105 +1,64 @@
 import { NextResponse } from 'next/server';
 import { SITE_URL } from '@/lib/site';
+import { fetchServices, fetchBlogs } from '@/lib/api';
+import { getLocalServices } from '@/lib/localServices';
 
 export async function GET() {
   const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString().split('T')[0];
 
   const staticPages = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
+    { url: `${baseUrl}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/contact-us`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/services`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/appointments`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+  ];
+
+  // Dynamic service pages — remote API with local fallback
+  let serviceSlugs: string[] = [];
+  try {
+    const response = await fetchServices({ limit: 100 });
+    serviceSlugs = response.data.map((s) => s.slug).filter(Boolean);
+  } catch {
+    serviceSlugs = [];
+  }
+  if (serviceSlugs.length === 0) {
+    serviceSlugs = getLocalServices().map((s) => s.slug);
+  }
+
+  // Dynamic blog posts
+  let blogSlugs: string[] = [];
+  try {
+    const response = await fetchBlogs({ limit: 100 });
+    blogSlugs = response.data.map((b) => b.slug).filter(Boolean);
+  } catch {
+    blogSlugs = [];
+  }
+
+  const dynamicPages = [
+    ...serviceSlugs.map((slug) => ({
+      url: `${baseUrl}/services/${slug}`,
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact-us`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/doctors`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/appointments`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: currentDate,
+    })),
+    ...blogSlugs.map((slug) => ({
+      url: `${baseUrl}/blog/${slug}`,
       changeFrequency: 'monthly',
       priority: 0.6,
-    },
-    // Department detail pages
-    {
-      url: `${baseUrl}/physiotherapy`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/chiropractic-adjustments`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/massage-therapy`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/electrotherapy`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kinesio-taping`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/orthotics`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    })),
   ];
+
+  const allPages = [...staticPages, ...dynamicPages];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${staticPages
+${allPages
   .map(
     (page) => `  <url>
     <loc>${page.url}</loc>
-    <lastmod>${page.lastModified}</lastmod>
+    <lastmod>${currentDate}</lastmod>
     <changefreq>${page.changeFrequency}</changefreq>
     <priority>${page.priority}</priority>
   </url>`

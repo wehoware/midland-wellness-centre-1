@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function ServicesSection() {
     return (
         <section className="service-section alternat-2 p_relative">
-            <div className="pattern-layer" style={{ backgroundImage: "url(assets/images/shape/shape-13.png)" }}></div>
+            <div className="pattern-layer" style={{ backgroundImage: "url(/assets/images/shape/shape-13.png)" }}></div>
             <div className="auto-container">
                 <div className="sec-title mb_60 centred">
                     <span className="sub-title mb_5">What we do for our patients</span>

@@ -23,7 +23,7 @@ export default function ContactPage() {
         <div className="boxed_wrapper">
             <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Contact Us">
                 <section className="contact-section sec-pad">
-                    <div className="pattern-layer" style={{ backgroundImage: "url(assets/images/shape/shape-42.png)" }}></div>
+                    <div className="pattern-layer" style={{ backgroundImage: "url(/assets/images/shape/shape-42.png)" }}></div>
                     <div className="auto-container">
                         <div className="inner-box">
                             <h2>Get In Touch</h2>
@@ -34,7 +34,7 @@ export default function ContactPage() {
                 </section>
                 
                 <section className="contact-info-two centred">
-                    <div className="pattern-layer" style={{ backgroundImage: "url(assets/images/shape/shape-43.png)" }}></div>
+                    <div className="pattern-layer" style={{ backgroundImage: "url(/assets/images/shape/shape-43.png)" }}></div>
                     <div className="auto-container">
                         <div className="row clearfix">
                             <div className="col-lg-4 col-md-6 col-sm-12 info-block">
@@ -75,16 +75,23 @@ export default function ContactPage() {
                             <div className="col-lg-12">
                                 <div className="map-outer">
                                     <iframe
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2885.8234567890123!2d-79.23456789012345!3d43.72345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d3d4d4d4d4d4%3A0x4d4d4d4d4d4d4d4!2s2555+Eglinton+Ave+E%2C+Scarborough%2C+ON+M1K+5J1!5e0!3m2!1sen!2sca!4v1234567890"
+                                        src="https://www.openstreetmap.org/export/embed.html?bbox=-79.2677933%2C43.7293919%2C-79.2477933%2C43.7393919&layer=mapnik&marker=43.7343919%2C-79.2577933"
                                         width="100%"
                                         height="450"
                                         style={{ border: 0, borderRadius: '15px' }}
-                                        allowFullScreen={true}
                                         loading="lazy"
-                                        referrerPolicy="no-referrer-when-downgrade"
                                         title="Midland Wellness Centre Location Map"
                                         className="contact-map"
                                     />
+                                    <p style={{ marginTop: '10px', textAlign: 'center' }}>
+                                        <a
+                                            href="https://www.google.com/maps/search/?api=1&query=2555+Eglinton+Ave+E,+Scarborough,+ON+M1K+5J1"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            View on Google Maps &rarr;
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
                         </div>

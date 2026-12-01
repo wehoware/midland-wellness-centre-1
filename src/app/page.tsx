@@ -6,6 +6,7 @@ import Chooseus from "../../components/sections/home/Chooseus";
 import Service from "../../src/components/sections/home/Service";
 import Cta from "../../components/sections/home/Cta";
 import { fetchServices } from "@/lib/api";
+import { getLocalServices } from "@/lib/localServices";
 import { generateMetadata, defaultSEO } from "@/utils/metadata";
 import type { Metadata } from "next";
 
@@ -25,9 +26,9 @@ export default async function Home() {
   let apiServices;
   try {
     const response = await fetchServices({ limit: 6 });
-    apiServices = response.data;
+    apiServices = response.data.length > 0 ? response.data : getLocalServices();
   } catch {
-    apiServices = undefined;
+    apiServices = getLocalServices();
   }
 
   return (

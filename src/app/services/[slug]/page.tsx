@@ -1,8 +1,10 @@
 import Layout from "../../../../components/layout/Layout";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import StickySidebar from "../../../../components/elements/StickySidebar";
 import { fetchServiceBySlug, fetchServices } from "@/lib/api";
+import { getLocalServiceDetail, getLocalServices } from "@/lib/localServices";
 import { generateMetadata as genMeta, defaultSEO } from "@/utils/metadata";
 import type { Metadata } from "next";
 
@@ -26,59 +28,55 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: service.canonical_url || `/services/${slug}`,
     });
   } catch {
+    const local = getLocalServiceDetail(slug);
+    if (!local) return { title: "Service Not Found", robots: { index: false } };
     return genMeta({
       ...defaultSEO,
-      title: "Service | Midland Wellness Centre",
+      title: local.meta_title || `${local.title} | Midland Wellness Centre`,
+      description: local.meta_description || local.description || "",
+      canonical: `/services/${slug}`,
     });
   }
 }
 
+// Only pre-generated slugs may render — anything else gets a real 404
+// instead of an ISR-cached not-found page served with status 200.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   try {
     const response = await fetchServices({ limit: 100 });
-    return response.data.map((service) => ({
-      slug: service.slug,
-    }));
+    if (response.data.length > 0) {
+      return response.data.map((service) => ({
+        slug: service.slug,
+      }));
+    }
   } catch {
-    return [];
+    // fall through to local services
   }
+  return getLocalServices().map((service) => ({
+    slug: service.slug,
+  }));
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
   let service;
-  let error = false;
   let otherServices: Awaited<ReturnType<typeof fetchServices>>["data"] = [];
 
   try {
     service = await fetchServiceBySlug(slug);
   } catch {
-    error = true;
+    service = getLocalServiceDetail(slug);
   }
+
+  if (!service) notFound();
 
   try {
     const response = await fetchServices({ limit: 100 });
     otherServices = response.data.filter((s) => s.slug !== slug);
   } catch {
-    otherServices = [];
-  }
-
-  if (error || !service) {
-    return (
-      <div className="boxed_wrapper">
-        <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Service Not Found">
-          <section className="sec-pad centred">
-            <div className="auto-container">
-              <h2>Service not found</h2>
-              <p>The service you are looking for does not exist.</p>
-              <Link href="/services" className="theme-btn-one mt_30">
-                View All Services
-              </Link>
-            </div>
-          </section>
-        </Layout>
-      </div>
-    );
+    otherServices = getLocalServices().filter((s) => s.slug !== slug);
   }
 
   const fallbackImage = "/assets/images/service/physiotherapy2.webp";
@@ -301,7 +299,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                           <p className="mb_20">{service.cta_body}</p>
                         )}
                         <Link
-                          href={service.cta_button_url || "/contact"}
+                          href={service.cta_button_url || "/contact-us"}
                           className="theme-btn-one"
                           style={{
                             background: "#fff",
@@ -377,7 +375,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                       Speak with our expert team and receive professional advice on your next project. No obligation, no cost. Schedule your consultation now!
                     </p>
                     <Link
-                      href="/contact"
+                      href="/contact-us"
                       className="theme-btn-one"
                       style={{
                         background: "#fff",

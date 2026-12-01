@@ -75,7 +75,7 @@ export default function MobileMenu({ isSidebar, handleMobileMenu, handleSidebar 
               <li><Link href="/appointments">Appointment</Link></li>
 
               {/* Contact */}
-              <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/contact-us">Contact Us</Link></li>
 
               {/* Blog */}
               <li><Link href="/blog">Blog</Link></li>
@@ -87,8 +87,8 @@ export default function MobileMenu({ isSidebar, handleMobileMenu, handleSidebar 
               <h4>Contact Info</h4>
               <ul>
                   <li><i className="icon-17"></i> +1 416-261-7246</li>
-                  <li><i className="icon-46"></i> info@midlandwellness.ca</li>
-                  <li><i className="icon-18"></i> Midland Wellness Centre, Ontario, Canada</li>
+                  <li><i className="icon-46"></i> info@midlandwellnesscentre.com</li>
+                  <li><i className="icon-18"></i> 2555 Eglinton Ave. E, Scarborough, ON</li>
               </ul>
           </div>
 

@@ -9,9 +9,9 @@ import { DEFAULT_SECURITY_CONFIG } from '@/middleware/security';
 import { ContactFormData, ContactSubmission } from '@/types';
 
 // Enhanced API route with production-ready features
-async function handleContactSubmission(request: NextRequest, context: any): Promise<NextResponse> {
+async function handleContactSubmission(request: NextRequest, context?: { sanitizedBody?: unknown }): Promise<NextResponse> {
   try {
-    const formData = context.sanitizedBody || (await request.json());
+    const formData = context?.sanitizedBody || (await request.json());
     
     // Validate form data
     const validation = validateContactForm(formData);
@@ -71,9 +71,9 @@ async function handleContactSubmission(request: NextRequest, context: any): Prom
       }
       
       return NextResponse.json(
-        { 
-          success: false, 
-          error: 'Failed to send email. Your message was saved but we could not notify our team immediately.',
+        {
+          success: false,
+          error: 'We could not send your message right now. Please try again or call us directly at +1 416-261-7246.',
           code: 'EMAIL_SEND_FAILED'
         },
         { status: 500 }

@@ -244,10 +244,10 @@ export class SecurityMiddleware {
   }
 
   // Apply all security checks
-  async validateRequest(request: NextRequest, body?: any): Promise<{
+  async validateRequest(request: NextRequest, body?: unknown): Promise<{
     isValid: boolean;
     errors: string[];
-    sanitizedData?: any;
+    sanitizedData?: unknown;
     securityHeaders?: Record<string, string>;
   }> {
     const errors: string[] = [];
@@ -277,31 +277,32 @@ export class SecurityMiddleware {
     }
 
     // Validate and sanitize body
-    let sanitizedData = body;
+    let sanitizedData: unknown = body;
     if (body) {
       if (typeof body === 'object') {
-        sanitizedData = {};
+        const sanitized: Record<string, unknown> = {};
         for (const [key, value] of Object.entries(body)) {
           if (typeof value === 'string') {
             const suspicious = this.detectSuspiciousContent(value);
             if (suspicious.isSuspicious) {
               errors.push(`Suspicious content in ${key}: ${suspicious.reasons.join(', ')}`);
             }
-            
+
             // Field-specific validation
             if (key === 'email' && !this.validateEmail(value)) {
               errors.push('Invalid email format');
             }
-            
+
             if (key === 'phone' && !this.validatePhone(value)) {
               errors.push('Invalid phone format');
             }
-            
-            sanitizedData[key] = this.sanitizeInput(value);
+
+            sanitized[key] = this.sanitizeInput(value);
           } else {
-            sanitizedData[key] = value;
+            sanitized[key] = value;
           }
         }
+        sanitizedData = sanitized;
       } else if (typeof body === 'string') {
         const suspicious = this.detectSuspiciousContent(body);
         if (suspicious.isSuspicious) {
@@ -322,15 +323,18 @@ export class SecurityMiddleware {
 
 // Default security configuration
 export const DEFAULT_SECURITY_CONFIG: SecurityConfig = {
-  enableCSRF: true,
+  // No CSRF token flow exists on this site — same-origin check in
+  // validateOrigin is the real CSRF protection. Leaving this enabled
+  // would reject every form POST (no x-csrf-token header is ever sent).
+  enableCSRF: false,
   enableRateLimit: true,
   enableInputSanitization: true,
   maxMessageLength: 2000,
   allowedDomains: [
-    'midlandwellness.ca',
-    'www.midlandwellness.ca',
-    'localhost:3000',
-    '127.0.0.1:3000'
+    'midlandwellnesscentre.com',
+    'www.midlandwellnesscentre.com',
+    'localhost',
+    '127.0.0.1'
   ]
 };
 
@@ -339,12 +343,12 @@ export const securityMiddleware = new SecurityMiddleware(DEFAULT_SECURITY_CONFIG
 
 // Wrapper function for Next.js API routes
 export function withSecurity(
-  handler: (request: NextRequest, context?: any) => Promise<NextResponse>,
+  handler: (request: NextRequest, context?: Record<string, unknown>) => Promise<NextResponse>,
   config: SecurityConfig = DEFAULT_SECURITY_CONFIG
 ) {
   const security = new SecurityMiddleware(config);
-  
-  return async function securedHandler(request: NextRequest, context?: any): Promise<NextResponse> {
+
+  return async function securedHandler(request: NextRequest, context?: Record<string, unknown>): Promise<NextResponse> {
     try {
       const body = request.method === 'POST' ? await request.json().catch(() => null) : null;
       const validation = await security.validateRequest(request, body);

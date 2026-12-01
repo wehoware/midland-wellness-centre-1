@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ContactForm from "../../elements/ContactForm";
 
 export default function Appointment() {
   return (
@@ -25,7 +26,7 @@ export default function Appointment() {
                       <h4>Emergency Cases</h4>
                       <p>
                         <Link href="tel:+1 416-261-7246">+1 416-261-7246</Link>
-                        <Link href="tel:+1 416-261-9813">+1 416-261-9813</Link>
+                        Fax: +1 416-261-9813
                       </p>
                     </div>
                   </li>
@@ -55,37 +56,7 @@ export default function Appointment() {
           </div>
           <div className="col-lg-6 col-md-12 col-sm-12 form-column">
             <div className="form-inner">
-              <form method="post" action="contact.html" className="default-form">
-                <div className="row clearfix">
-                  <div className="col-md-6 form-group">
-                    <input type="text" name="name" placeholder="Your Name" required />
-                  </div>
-                  <div className="col-md-6 form-group">
-                    <input type="email" name="email" placeholder="Your Email" required />
-                  </div>
-                  <div className="col-md-6 form-group">
-                    <input type="text" name="phone" placeholder="Phone Number" required />
-                  </div>
-                  <div className="col-md-6 form-group">
-                    <select className="selectmenu">
-                      <option>Select Service</option>
-                      <option>Cardiology</option>
-                      <option>Dental</option>
-                      <option>Gastroenterology</option>
-                      <option>Neurology</option>
-                      <option>Orthopaedics</option>
-                    </select>
-                  </div>
-                  <div className="col-md-12 form-group">
-                    <textarea name="message" placeholder="Your Message"></textarea>
-                  </div>
-                  <div className="col-md-12 form-group">
-                    <button type="submit" className="theme-btn btn-one">
-                      Submit Now
-                    </button>
-                  </div>
-                </div>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

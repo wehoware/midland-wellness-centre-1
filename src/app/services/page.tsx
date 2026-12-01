@@ -3,6 +3,7 @@ import Service from "../../../components/sections/home/Service";
 import Working from "../../../components/sections/home/Working";
 import Cta from "../../../components/sections/home/Cta";
 import { fetchServices } from "@/lib/api";
+import { getLocalServices } from "@/lib/localServices";
 import { generateMetadata, defaultSEO } from "@/utils/metadata";
 import type { Metadata } from "next";
 
@@ -23,10 +24,10 @@ export default async function ServicesPage() {
   let listSchema: { item_list: object | null; collection_page: object | null } | undefined;
   try {
     const response = await fetchServices({ limit: 100 });
-    apiServices = response.data;
+    apiServices = response.data.length > 0 ? response.data : getLocalServices();
     listSchema = response.schema;
   } catch {
-    apiServices = undefined;
+    apiServices = getLocalServices();
   }
 
   return (

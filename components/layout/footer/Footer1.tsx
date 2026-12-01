@@ -41,10 +41,10 @@ export default function Footer1() {
             <footer className="main-footer">
                 <div className="p_relative">
                     <div className="pattern-layer">
-                        <div className="pattern-1" style={{ backgroundImage: "url(assets/images/shape/shape-21.png)" }}></div>
-                        <div className="pattern-2" style={{ backgroundImage: "url(assets/images/shape/shape-22.png)" }}></div>
-                        <div className="pattern-3" style={{ backgroundImage: "url(assets/images/shape/shape-23.png)" }}></div>
-                        <div className="pattern-4" style={{ backgroundImage: "url(assets/images/shape/shape-24.png)" }}></div>
+                        <div className="pattern-1" style={{ backgroundImage: "url(/assets/images/shape/shape-21.png)" }}></div>
+                        <div className="pattern-2" style={{ backgroundImage: "url(/assets/images/shape/shape-22.png)" }}></div>
+                        <div className="pattern-3" style={{ backgroundImage: "url(/assets/images/shape/shape-23.png)" }}></div>
+                        <div className="pattern-4" style={{ backgroundImage: "url(/assets/images/shape/shape-24.png)" }}></div>
                     </div>
                     <div className="auto-container">
                         <div className="row clearfix" style={{ padding: '30px' }}>
@@ -121,10 +121,10 @@ export default function Footer1() {
                                     </div>
                                     <div className="widget-content">
                                         <ul className="info-list clearfix">
-                                            <li><Image src="/assets/images/icons/icon-5.svg" alt="Icon" width={20} height={15} priority />Email: <Link href="mailto:info@midlandwellness.ca">info@midlandwellness.ca</Link></li>
-                                            <li><Image src="/assets/images/icons/icon-6.svg" alt="Icon" width={20} height={21} priority />Call : <Link href="tel:+1 416-261-7246">+1 416-261-7246</Link></li>
-                                            <li><Image src="/assets/images/icons/icon-6.svg" alt="Icon" width={20} height={21} priority />Call : <Link href="tel:+1 416-261-9813">+1 416-261-9813</Link></li>
-                                            <li><Image src="/assets/images/icons/icon-7.svg" alt="Icon" width={20} height={20} priority />2555 Eglinton Ave. E,
+                                            <li><Image src="/assets/images/icons/icon-5.svg" alt="Email icon" width={20} height={15} priority />Email: <Link href="mailto:info@midlandwellnesscentre.com">info@midlandwellnesscentre.com</Link></li>
+                                            <li><Image src="/assets/images/icons/icon-6.svg" alt="" width={20} height={21} priority />Call : <Link href="tel:+1 416-261-7246">+1 416-261-7246</Link></li>
+                                            <li><Image src="/assets/images/icons/icon-6.svg" alt="" width={20} height={21} priority />Fax : +1 416-261-9813</li>
+                                            <li><Image src="/assets/images/icons/icon-7.svg" alt="" width={20} height={20} priority />2555 Eglinton Ave. E,
                                                 Scarborough, Ontario
                                                 Canada, M1K 5J1 </li>
                                         </ul>

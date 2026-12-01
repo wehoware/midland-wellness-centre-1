@@ -71,8 +71,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-2 cat-4 cat-5">
             <div className="portfolio-block-one">
                 <div className="inner-box">
-                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-1.jpg" alt="Image" width={416} height={520} priority /></figure>
-                    <div className="view-btn"><Link href="assets/images/gallery/portfolio-1.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-1.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                    <div className="view-btn"><Link href="/assets/images/gallery/portfolio-1.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                     <div className="text-box">
                         <h3><Link href="/">Regular Dental Cleaning</Link></h3>
                         <span>Residential</span>
@@ -84,8 +84,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column at-1 cat-3 cat-5 cat-2">
             <div className="portfolio-block-one">
                 <div className="inner-box">
-                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-2.jpg" alt="Image" width={416} height={520} priority /></figure>
-                    <div className="view-btn"><Link href="assets/images/gallery/portfolio-2.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-2.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                    <div className="view-btn"><Link href="/assets/images/gallery/portfolio-2.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                     <div className="text-box">
                         <h3><Link href="/">Prepare to Speak</Link></h3>
                         <span>Residential</span>
@@ -97,8 +97,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-2 cat-4 cat-5">
             <div className="portfolio-block-one">
               <div className="inner-box">
-                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-7.jpg" alt="Image" width={416} height={520} priority /></figure>
-                  <div className="view-btn"><Link href="assets/images/gallery/portfolio-3.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-7.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                  <div className="view-btn"><Link href="/assets/images/gallery/portfolio-3.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                   <div className="text-box">
                       <h3><Link href="/">From Diagnosis to Cure</Link></h3>
                       <span>Residential</span>
@@ -110,8 +110,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-3 cat-5 cat-4">
             <div className="portfolio-block-one">
               <div className="inner-box">
-                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-8.jpg" alt="Image" width={416} height={520} priority /></figure>
-                  <div className="view-btn"><Link href="assets/images/gallery/portfolio-4.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-8.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                  <div className="view-btn"><Link href="/assets/images/gallery/portfolio-4.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                   <div className="text-box">
                       <h3><Link href="/">Empowering Patients</Link></h3>
                       <span>Residential</span>
@@ -123,8 +123,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-2 cat-4">
             <div className="portfolio-block-one">
               <div className="inner-box">
-                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-5.jpg" alt="Image" width={416} height={520} priority /></figure>
-                  <div className="view-btn"><Link href="assets/images/gallery/portfolio-5.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-5.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                  <div className="view-btn"><Link href="/assets/images/gallery/portfolio-5.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                   <div className="text-box">
                       <h3><Link href="/">From Healthcare Provider</Link></h3>
                       <span>Residential</span>
@@ -136,8 +136,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-3 cat-5 cat-2">
             <div className="portfolio-block-one">
               <div className="inner-box">
-                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-6.jpg" alt="Image" width={416} height={520} priority /></figure>
-                  <div className="view-btn"><Link href="assets/images/gallery/portfolio-6.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                  <figure className="image-box"><Image src="/assets/images/gallery/portfolio-6.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                  <div className="view-btn"><Link href="/assets/images/gallery/portfolio-6.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                   <div className="text-box">
                       <h3><Link href="/">Transforming Health</Link></h3>
                       <span>Residential</span>
@@ -149,8 +149,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
         <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-2 cat-4">
             <div className="portfolio-block-one">
                 <div className="inner-box">
-                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-1.jpg" alt="Image" width={416} height={520} priority /></figure>
-                    <div className="view-btn"><Link href="assets/images/gallery/portfolio-1.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-1.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                    <div className="view-btn"><Link href="/assets/images/gallery/portfolio-1.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                     <div className="text-box">
                         <h3><Link href="/">Regular Dental Cleaning</Link></h3>
                         <span>Residential</span>
@@ -162,8 +162,8 @@ export default function PortfolioFilter1({}: PortfolioFilterProps) {
           <div className="col-lg-3 col-md-6 col-sm-12 masonry-item small-column cat-1 cat-3 cat-5 cat-2">
             <div className="portfolio-block-one">
                 <div className="inner-box">
-                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-2.jpg" alt="Image" width={416} height={520} priority /></figure>
-                    <div className="view-btn"><Link href="assets/images/gallery/portfolio-2.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
+                    <figure className="image-box"><Image src="/assets/images/gallery/portfolio-2.jpg" alt="Clinic gallery photo" width={416} height={520} priority /></figure>
+                    <div className="view-btn"><Link href="/assets/images/gallery/portfolio-2.jpg" className="lightbox-image" data-fancybox="gallery"><i className="icon-24"></i></Link></div>
                     <div className="text-box">
                         <h3><Link href="/">Prepare to Speak</Link></h3>
                         <span>Residential</span>

@@ -10,6 +10,7 @@ export const metadata: Metadata = generateMetadata({
   title: "Doctor Details | Midland Wellness Centre - Scarborough",
   description: "Learn more about our healthcare professionals at Midland Wellness Centre. Read about their education, experience, and specialties.",
   canonical: "/doctor-details",
+  noindex: true,
 });
 
 export default function Doctors_Details() {
@@ -128,19 +129,19 @@ export default function Doctors_Details() {
                         Monday <span>10 AM – 6 PM</span>
                       </li>
                       <li>
-                        Tuesday <span>10 AM – 6 PM</span>
+                        Tuesday <span>10 AM – 7 PM</span>
                       </li>
                       <li>
-                        Wednesday <span>10 AM – 7 PM</span>
+                        Wednesday <span>10 AM – 6 PM</span>
                       </li>
                       <li>
-                        Thursday <span>10 AM – 6 PM</span>
+                        Thursday <span>10 AM – 7 PM</span>
                       </li>
                       <li>
                         Friday <span>10 AM – 6 PM</span>
                       </li>
                       <li>
-                        Saturday <span>12 PM – 3 PM</span>
+                        Saturday <span>10 AM – 2 PM</span>
                       </li>
                     </ul>
                   </div>

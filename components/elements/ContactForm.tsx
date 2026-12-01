@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { createEmailService } from "@/services/emailService";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -14,6 +13,7 @@ export default function ContactForm() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateForm = () => {
@@ -65,14 +65,23 @@ export default function ContactForm() {
     setStatus("loading");
 
     try {
-      const emailService = createEmailService();
-      await emailService.sendContactEmail(formData);
-      
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        throw new Error(result.error || "Request failed");
+      }
+
       setStatus("success");
+      setStatusMessage(null);
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
       setErrors({});
     } catch (err) {
       setStatus("error");
+      setStatusMessage(err instanceof Error && err.message !== "Request failed" ? err.message : null);
     } finally {
       setIsSubmitting(false);
     }
@@ -165,7 +174,7 @@ export default function ContactForm() {
         )}
         {status === "error" && (
           <div className="form-status error">
-            <p>❌ Something went wrong. Please try again later.</p>
+            <p>❌ {statusMessage || "Something went wrong. Please try again or call us at +1 416-261-7246."}</p>
           </div>
         )}
     </form>

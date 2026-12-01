@@ -13,7 +13,8 @@ export const metadata: Metadata = generateMetadata({
   ...defaultSEO,
   title: "Home | Midland Wellness Centre - Scarborough",
   description: "Expert physiotherapy, chiropractic care, massage therapy and orthotics in Scarborough. Book your appointment today for comprehensive wellness services.",
-  canonical: "/index-2",
+  canonical: "/",
+  noindex: true,
 });
 
 export default function Home2() {        

@@ -23,7 +23,7 @@ export default function Service({ services }: ServiceProps) {
 
   return (
     <section className="service-section alternat-2 p_relative">
-      <div className="pattern-layer" style={{ backgroundImage: "url(assets/images/shape/shape-13.png)" }}></div>
+      <div className="pattern-layer" style={{ backgroundImage: "url(/assets/images/shape/shape-13.png)" }}></div>
       <div className="auto-container">
         <div className="sec-title mb_60 centred">
           <h2>Our Services</h2>

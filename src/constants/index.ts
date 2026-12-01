@@ -3,18 +3,19 @@ import { ServiceItem, TeamMember, NavigationItem } from '@/types';
 
 export const SITE_CONFIG = {
   name: 'Midland Wellness Centre',
-  domain: 'midlandwellness.ca',
+  domain: 'midlandwellnesscentre.com',
   phone: '+1 416-261-7246',
-  email: 'info@midlandwellness.ca',
+  fax: '+1 416-261-9813',
+  email: 'info@midlandwellnesscentre.com',
   address: '2555 Eglinton Ave. E, Scarborough, ON',
 } as const;
 
 export const BUSINESS_HOURS = {
-  monday: '9AM-5PM',
-  tuesday: '9AM-5PM',
-  wednesday: '9AM-5PM',
-  thursday: '9AM-5PM',
-  friday: '9AM-5PM',
+  monday: '10AM-6PM',
+  tuesday: '10AM-7PM',
+  wednesday: '10AM-6PM',
+  thursday: '10AM-7PM',
+  friday: '10AM-6PM',
   saturday: '10AM-2PM',
   sunday: 'Closed',
 } as const;

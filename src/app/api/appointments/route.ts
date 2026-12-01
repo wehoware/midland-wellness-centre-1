@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateAppointmentForm, sanitizeInput } from '@/utils/validation';
+import { createEmailService } from '@/services/emailService';
 import { SERVICES } from '@/constants';
+import { withRateLimit, RATE_LIMIT_CONFIGS } from '@/middleware/rateLimit';
+import { withSecurity, DEFAULT_SECURITY_CONFIG } from '@/middleware/security';
 
-export async function POST(request: NextRequest) {
+async function handleAppointmentSubmission(request: NextRequest, context?: { sanitizedBody?: unknown }): Promise<NextResponse> {
   try {
-    const body = await request.json();
+    const body = (context?.sanitizedBody as Record<string, string> | undefined) || (await request.json());
     
     // Validate form data
     const validation = validateAppointmentForm(body);
@@ -35,16 +38,26 @@ export async function POST(request: NextRequest) {
     const service = SERVICES.find(s => s.id === sanitizedData.service);
     const serviceTitle = service ? service.title : sanitizedData.service;
 
-    // Here you would typically:
-    // 1. Check availability in your booking system
-    // 2. Create appointment in database
-    // 3. Send confirmation email to client
-    // 4. Send notification to staff
-    // 5. Add to calendar system
-    // 6. Send SMS confirmation
+    // Notify the clinic by email
+    const emailService = createEmailService();
+    const emailResult = await emailService.sendContactEmail({
+      name: `${sanitizedData.firstName} ${sanitizedData.lastName}`,
+      email: sanitizedData.email,
+      phone: sanitizedData.phone,
+      subject: `Appointment Request: ${serviceTitle}`,
+      message: `Service: ${serviceTitle}\nPreferred Date: ${sanitizedData.preferredDate}\nPreferred Time: ${sanitizedData.preferredTime}\n\n${sanitizedData.message || 'No additional message'}`,
+    });
 
-    // Simulate processing time
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    if (!emailResult.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Failed to send appointment request. Please call us directly at +1 416-261-7246.',
+          code: 'EMAIL_SEND_FAILED'
+        },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
@@ -65,6 +78,17 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+export async function POST(request: NextRequest) {
+  const rateLimitMiddleware = withRateLimit(
+    async (req: NextRequest) => {
+      return withSecurity(handleAppointmentSubmission, DEFAULT_SECURITY_CONFIG)(req);
+    },
+    RATE_LIMIT_CONFIGS.contactForm
+  );
+
+  return rateLimitMiddleware(request);
 }
 
 export async function GET() {

@@ -12,6 +12,7 @@ interface SEOConfig {
   description: string;
   keywords?: string;
   canonical?: string;
+  noindex?: boolean;
   openGraph?: {
     title?: string;
     description?: string;
@@ -36,6 +37,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
     description,
     keywords,
     canonical,
+    noindex,
     openGraph,
     twitter
   } = config;
@@ -67,22 +69,23 @@ export function generateMetadata(config: SEOConfig): Metadata {
       title: twitter?.title || title,
       description: twitter?.description || description,
       images: twitter?.images || ["/assets/images/header_logo.png"],
-      creator: "@midlandwellness",
     },
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: noindex
+      ? { index: false, follow: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
 }
 

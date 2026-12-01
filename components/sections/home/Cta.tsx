@@ -1,15 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 export default function Cta() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   return (
         <section className="cta-section" style={{ marginBottom: '30px' }}>
             <div className="auto-container">
@@ -21,7 +14,7 @@ export default function Cta() {
                             <div className="icon-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <Image 
                                     src="/assets/images/icons/icon-8.svg" 
-                                    alt="Image" 
+                                    alt="Midland Wellness Centre illustration" 
                                     width={34} 
                                     height={34} 
                                     priority 
@@ -34,7 +27,7 @@ export default function Cta() {
                             <span style={{ fontFamily: 'Arial, sans-serif', fontSize: '18px', fontWeight: '600', color: '#ffffff' }}>Call Now:<br />
                             <Link href="tel:+1 416-261-7246" style={{ textDecoration: 'none', color: '#ffffff' }}>+1 416-261-7246</Link>
                             <br />
-                            <Link href="tel:+1 416-261-9813" style={{ textDecoration: 'none', color: '#ffffff' }}>+1 416-261-9813</Link>
+                            Fax: +1 416-261-9813
                             <br />
                             <small style={{ fontSize: '14px', fontWeight: '400' }}>Wellness centre near you - physiotherapy clinic Scarborough, chiropractor near me Scarborough, massage therapy near me</small>
                             </span>
@@ -43,7 +36,7 @@ export default function Cta() {
                     <figure className="image-layer">
                         <Image 
                             src="/assets/images/resource/ambulance.webp" 
-                            alt="Image" 
+                            alt="Midland Wellness Centre illustration" 
                             width={576} 
                             height={303} 
                             priority 

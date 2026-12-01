@@ -11,6 +11,7 @@ export const metadata: Metadata = generateMetadata({
   description: "Meet the experienced healthcare professionals at Midland Wellness Centre. Our team of physiotherapists, chiropractors, and massage therapists provide expert care in Scarborough.",
   keywords: "healthcare team scarborough, physiotherapist, chiropractor, massage therapist, medical professionals, wellness centre doctors",
   canonical: "/doctors",
+  noindex: true,
 });
 
 export default function Doctors_Page() {
@@ -24,7 +25,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-1.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-1.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Catherine Denuve</Link></h3>
                                             <span className="designation">Optegra eye</span>
@@ -38,7 +39,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="300ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-2.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-2.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Jenny Wilson</Link></h3>
                                             <span className="designation">Lens replacement</span>
@@ -52,7 +53,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="600ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-3.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-3.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Guy Hawkins</Link></h3>
                                             <span className="designation">Cataract surgery</span>
@@ -66,7 +67,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-4.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-4.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Jane Cooper</Link></h3>
                                             <span className="designation">Clarivu eye</span>
@@ -80,7 +81,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="300ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-5.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-5.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Wade Warren</Link></h3>
                                             <span className="designation">Glaucoma</span>
@@ -94,7 +95,7 @@ export default function Doctors_Page() {
                             <div className="col-lg-4 col-md-6 col-sm-12 team-block">
                                 <div className="team-block-one wow fadeInUp animated" data-wow-delay="600ms" data-wow-duration="1500ms">
                                     <div className="inner-box">
-                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-6.jpg" alt="Image" width={416} height={430} priority /></Link></figure>
+                                        <figure className="image-box"><Link href="/doctor-details"><Image src="/assets/images/team/team-6.jpg" alt="Midland Wellness Centre team member" width={416} height={430} priority /></Link></figure>
                                         <div className="content-box">
                                             <h3><Link href="/doctor-details">Esther Howard</Link></h3>
                                             <span className="designation">Laboratory</span>

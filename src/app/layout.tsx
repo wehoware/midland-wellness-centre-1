@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Roboto, Caveat, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
 import NextTopLoader from "nextjs-toploader";
+import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
 
 import "swiper/css";
@@ -56,6 +57,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#007acc",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -84,6 +92,7 @@ export default function RootLayout({
     "name": "Midland Wellness Centre",
     "image": `${SITE_URL}/assets/images/header_logo.png`,
     "telephone": "+1-416-261-7246",
+    "faxNumber": "+1-416-261-9813",
     "email": "info@midlandwellnesscentre.com",
     "address": {
       "@type": "PostalAddress",
@@ -95,12 +104,13 @@ export default function RootLayout({
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 43.7247,
-      "longitude": -79.2670
+      "latitude": 43.7343919,
+      "longitude": -79.2577933
     },
     "openingHours": [
-      "Mo-Fr 09:00-18:00",
-      "Sa 09:00-14:00",
+      "Mo,We,Fr 10:00-18:00",
+      "Tu,Th 10:00-19:00",
+      "Sa 10:00-14:00",
       "Su Closed"
     ]
   };
@@ -108,7 +118,7 @@ export default function RootLayout({
   return (
     <html lang="en-CA">
       <head>
-        <script
+        <Script id="gtm" strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P3J676LC');`,
           }}
@@ -117,9 +127,7 @@ export default function RootLayout({
         <link rel="alternate" hrefLang="en" href={SITE_URL} />
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//www.googletagmanager.com" />
-        <meta name="theme-color" content="#007acc" />
         <meta name="msapplication-TileColor" content="#007acc" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -157,7 +165,7 @@ export default function RootLayout({
           showAtBottom={false}
         />
         {children}
-        <GoogleAnalytics measurementId="G-XXXXXXXXXX" />
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );

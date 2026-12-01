@@ -7,7 +7,7 @@ export default function Chooseus() {
                     }}>
                 <Image 
                     src="/assets/images/resource/hospital2.webp" 
-                    alt="Image" 
+                    alt="Midland Wellness Centre" 
                     width={642} 
                     height={407} 
                     priority 
@@ -19,8 +19,8 @@ export default function Chooseus() {
                 />
             </figure>
             <div className="pattern-layer">
-                <div className="pattern-1" style={{ backgroundImage: "url(assets/images/shape/shape-28.png)" }}></div>
-                <div className="pattern-2" style={{ backgroundImage: "url(assets/images/shape/shape-29.png)" }}></div>
+                <div className="pattern-1" style={{ backgroundImage: "url(/assets/images/shape/shape-28.png)" }}></div>
+                <div className="pattern-2" style={{ backgroundImage: "url(/assets/images/shape/shape-29.png)" }}></div>
             </div>
             <div className="auto-container">
                 <div className="row clearfix">

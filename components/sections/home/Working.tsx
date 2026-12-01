@@ -10,7 +10,7 @@ export default function Working() {
                     <p>Keeping healthy is important for a happy and active life.Regular exercise, eating nutritious food, drinking enough water, and getting proper sleep help the body stay strong and prevent diseases. A healthy lifestyle also improves mental well-being, increases energy levels, and helps you focus better on daily activities. Staying healthy allows you to enjoy life and achieve your goals more effectively.</p>
                 </div>
                 <div className="inner-container p_relative">
-                    <div className="arrow-shape" style={{ backgroundImage: "url(assets/images/shape/shape-18.png)" }}></div>
+                    <div className="arrow-shape" style={{ backgroundImage: "url(/assets/images/shape/shape-18.png)" }}></div>
                     <div className="row clearfix">
                         <div className="col-lg-4 col-md-6 col-sm-12 working-block">
                             <Link href="/appointments" style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -26,7 +26,7 @@ export default function Working() {
                                             }}>
                                                 <Image 
                                                     src="/assets/images/resource/appointment2.webp" 
-                                                    alt="Image" 
+                                                    alt="Midland Wellness Centre step illustration" 
                                                     width={250} 
                                                     height={250} 
                                                     priority 
@@ -63,7 +63,7 @@ export default function Working() {
                                             }}>
                                                 <Image 
                                                     src="/assets/images/resource/checkup2.webp" 
-                                                    alt="Image" 
+                                                    alt="Midland Wellness Centre step illustration" 
                                                     width={250} 
                                                     height={250} 
                                                     priority 
@@ -100,7 +100,7 @@ export default function Working() {
                                             }}>
                                                 <Image 
                                                     src="/assets/images/resource/healthylife2.webp" 
-                                                    alt="Image" 
+                                                    alt="Midland Wellness Centre step illustration" 
                                                     width={250} 
                                                     height={250} 
                                                     priority 

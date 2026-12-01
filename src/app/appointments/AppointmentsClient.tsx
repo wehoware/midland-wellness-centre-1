@@ -6,9 +6,6 @@ import Cta from "../../../components/sections/home/Cta";
 import AppointmentForm from "../../components/forms/AppointmentForm";
 import { SITE_CONFIG, BUSINESS_HOURS } from "@/constants";
 import { formatBusinessHours } from "@/utils/formatting";
-import { validateAppointmentForm } from "@/utils/validation";
-import { createEmailService } from "@/services/emailService";
-import { createFormspreeService } from "@/services/formspreeService";
 
 interface AppointmentData {
   firstName: string;
@@ -24,7 +21,8 @@ interface AppointmentData {
 export default function AppointmentsClient() {
     const [isClient, setIsClient] = useState(false);
     const [showConfirmation, setShowConfirmation] = useState(false);
-    const [appointmentDetails, setAppointmentDetails] = useState<any>(null);
+    const [appointmentDetails, setAppointmentDetails] = useState<AppointmentData | null>(null);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     useEffect(() => {
         setIsClient(true);
@@ -32,75 +30,31 @@ export default function AppointmentsClient() {
 
     const handleAppointmentSubmit = async (appointmentData: AppointmentData) => {
         try {
-            if (process.env.NEXT_PUBLIC_FORMSPREE_ID) {
-                const formspreeService = createFormspreeService();
-                const result = await formspreeService.sendAppointment({
-                    name: `${appointmentData.firstName} ${appointmentData.lastName}`,
-                    email: appointmentData.email,
-                    phone: appointmentData.phone,
-                    subject: `Appointment Request: ${appointmentData.service}`,
-                    message: `Service: ${appointmentData.service}\nDate: ${appointmentData.preferredDate}\nTime: ${appointmentData.preferredTime}\n\n${appointmentData.message || 'No additional message'}`,
-                    service: appointmentData.service,
-                    preferredDate: appointmentData.preferredDate,
-                    preferredTime: appointmentData.preferredTime
-                });
-                
-                if (!result.success) {
-                    throw new Error(result.error);
-                }
-            } else {
-                const emailService = createEmailService();
-                
-                const emailData = {
-                    name: `${appointmentData.firstName} ${appointmentData.lastName}`,
-                    email: appointmentData.email,
-                    phone: appointmentData.phone,
-                    subject: `Appointment Request: ${appointmentData.service}`,
-                    message: `Service: ${appointmentData.service}\nDate: ${appointmentData.preferredDate}\nTime: ${appointmentData.preferredTime}\n\n${appointmentData.message || 'No additional message'}`,
-                    type: "appointment"
-                };
-
-                await emailService.sendContactEmail(emailData);
+            const res = await fetch("/api/appointments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(appointmentData),
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) {
+                throw new Error(result.error || "Request failed");
             }
-            
+
             setAppointmentDetails(appointmentData);
+            setSubmitError(null);
             setShowConfirmation(true);
-            
+
             setTimeout(() => {
                 setShowConfirmation(false);
             }, 10000);
-            
+
         } catch (error) {
-            alert('Error submitting appointment. Please try again.');
+            setSubmitError(error instanceof Error && error.message !== "Request failed"
+                ? error.message
+                : 'We could not submit your appointment right now. Please try again or call us directly at +1 416-261-7246.');
         }
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-        // This function is now handled by the AppointmentForm component
-    };
-
-    const departments = [
-        "Physiotherapy",
-        "Chiropractic Adjustments", 
-        "Massage Therapy",
-        "Electrotherapy",
-        "Kinesio Taping",
-        "Orthotics"
-    ];
-
-    const doctors = [
-        "Dr. Sarah Johnson - Physiotherapy",
-        "Dr. Michael Chen - Chiropractic",
-        "Dr. Emily Davis - Massage Therapy",
-        "Dr. Robert Wilson - Electrotherapy",
-        "Dr. Lisa Anderson - Kinesio Taping",
-        "Dr. James Brown - Orthotics"
-    ];
-
-    const timeSlots = [
-        "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
-        "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
-    ];
 
     return (
         <div className="boxed_wrapper">
@@ -110,14 +64,14 @@ export default function AppointmentsClient() {
                     <div className="bg-layer" style={{ backgroundImage: "url(/assets/images/background/appointment-bg.jpg)" }} aria-hidden="true"></div>
                     <div className="auto-container">
                         <div className="content-box">
-                            <h1>Book Your Appointment</h1>
+                            <h2 className="appointment-banner-title">Book Your Appointment</h2>
                             <p>Schedule your visit with our expert medical team</p>
                             <div className="quick-info">
                                 <div className="info-item">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                         <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                                     </svg>
-                                    <span>Emergency: +1 416-261-7246 | +1 416-261-9813</span>
+                                    <span>Emergency: +1 416-261-7246</span>
                                 </div>
                                 <div className="info-item">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -144,6 +98,11 @@ export default function AppointmentsClient() {
                                         <p>Fill out the form below to book your appointment</p>
                                     </div>
 
+                                    {submitError && (
+                                        <div className="alert alert-danger" role="alert" style={{ marginBottom: '20px' }}>
+                                            {submitError}
+                                        </div>
+                                    )}
                                     {isClient && <AppointmentForm onSubmit={handleAppointmentSubmit} />}
                                 </div>
                             </div>
@@ -161,7 +120,7 @@ export default function AppointmentsClient() {
                                         <div style={{ marginLeft: '30px' }}>
                                             <a href={`tel:+1 416-261-7246`} className="phone" aria-label={`Call emergency number +1 416-261-7246`}>+1 416-261-7246</a>
                                             <br />
-                                            <a href={`tel:+1 416-261-9813`} className="phone" aria-label={`Call emergency number +1 416-261-9813`}>+1 416-261-9813</a>
+                                            Fax: +1 416-261-9813
                                         </div>
                                     </div>
 

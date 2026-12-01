@@ -15,6 +15,7 @@ export const metadata: Metadata = generateMetadata({
   title: "3D Showcase | Midland Wellness Centre",
   description: "Explore Midland Wellness Centre's services through an interactive 3D experience.",
   canonical: "/3d",
+  noindex: true,
 });
 
 export default function ThreeDPage() {

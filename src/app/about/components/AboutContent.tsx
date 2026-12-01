@@ -51,7 +51,7 @@ export default function AboutContent() {
                             <div className="image-block-one">
                                 <div className="image-box">
                                     <div className="shape">
-                                        <div className="shape-2" style={{ backgroundImage: "url(assets/images/shape/shape-10.png)" }}></div>
+                                        <div className="shape-2" style={{ backgroundImage: "url(/assets/images/shape/shape-10.png)" }}></div>
                                     </div>
                                     <figure className="image">
                                     <Image 
@@ -67,7 +67,7 @@ export default function AboutContent() {
                                     />
                                 </figure>
                                     <div className="text-box">
-                                        <div className="image-shape" style={{ backgroundImage: "url(assets/images/shape/shape-7.png)" }}></div>
+                                        <div className="image-shape" style={{ backgroundImage: "url(/assets/images/shape/shape-7.png)" }}></div>
                                         <h2>30</h2>
                                         <span>Years of Experience in This Field</span>
                                     </div>

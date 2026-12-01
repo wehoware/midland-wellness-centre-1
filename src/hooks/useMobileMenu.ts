@@ -1,14 +1,14 @@
 // Hook for mobile menu management
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 export const useMobileMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMobileMenu = () => {
+  const toggleMobileMenu = useCallback(() => {
     setIsOpen(prev => {
       const newState = !prev;
-      
+
       // Prevent body scroll when menu is open
       if (newState) {
         document.body.style.overflow = 'hidden';
@@ -17,16 +17,16 @@ export const useMobileMenu = () => {
         document.body.style.overflow = '';
         document.body.classList.remove('mobile-menu-visible');
       }
-      
+
       return newState;
     });
-  };
+  }, []);
 
-  const closeMobileMenu = () => {
+  const closeMobileMenu = useCallback(() => {
     setIsOpen(false);
     document.body.style.overflow = '';
     document.body.classList.remove('mobile-menu-visible');
-  };
+  }, []);
 
   // Cleanup on unmount
   useEffect(() => {
