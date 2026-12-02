@@ -28,11 +28,20 @@ const nextConfig = {
       'orthotics',
       'chiropractic-adjustments',
     ];
-    return shortSlugs.map((slug) => ({
-      source: `/services/${slug}`,
-      destination: `/services/${slug}-in-scarborough`,
-      permanent: true,
-    }));
+    return [
+      // Canonical host is the apex domain — www must not serve duplicate content.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.midlandwellnesscentre.com' }],
+        destination: 'https://midlandwellnesscentre.com/:path*',
+        permanent: true,
+      },
+      ...shortSlugs.map((slug) => ({
+        source: `/services/${slug}`,
+        destination: `/services/${slug}-in-scarborough`,
+        permanent: true,
+      })),
+    ];
   },
 };
 

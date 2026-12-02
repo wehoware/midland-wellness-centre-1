@@ -4,8 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cta from "../../../../components/sections/home/Cta";
 import StickySidebar from "../../../../components/elements/StickySidebar";
-import { fetchBlogBySlug, fetchBlogs, BlogItem } from "@/lib/api";
-import { generateMetadata as genMeta, defaultSEO } from "@/utils/metadata";
+import { fetchBlogBySlug, fetchBlogs, BlogItem, BlogDetail } from "@/lib/api";
+import {
+  generateMetadata as genMeta,
+  defaultSEO,
+  safeCanonical,
+  stripHtml,
+  toMetaDescription,
+} from "@/utils/metadata";
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 
 interface Props {
@@ -21,16 +28,68 @@ function formatDate(date: string | null): string {
   });
 }
 
+const SITE_NAME = "Midland Wellness Centre";
+
+function buildArticleSchema(blog: BlogDetail): object {
+  const url = `${SITE_URL}/blog/${blog.slug}`;
+  const publishedAt = blog.published_at || blog.created_at;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blog.title,
+    description: blog.meta_description || (blog.excerpt ? stripHtml(blog.excerpt) : undefined),
+    image: blog.thumbnail ? [blog.thumbnail] : undefined,
+    datePublished: publishedAt,
+    dateModified: blog.updated_at || publishedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/assets/images/header_logo.png`,
+      },
+    },
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const blog = await fetchBlogBySlug(slug);
+    const shareImage = blog.open_graph_image || blog.thumbnail;
     return genMeta({
       ...defaultSEO,
       title: blog.meta_title || `${blog.title} | Midland Wellness Centre`,
-      description: blog.meta_description || blog.excerpt || "",
+      description:
+        blog.meta_description || (blog.excerpt ? toMetaDescription(blog.excerpt) : ""),
       keywords: blog.meta_keywords || "",
-      canonical: blog.canonical_url || `/blog/${slug}`,
+      canonical: safeCanonical(blog.canonical_url, `/blog/${slug}`),
+      openGraph: {
+        title: blog.open_graph_title || undefined,
+        description: blog.open_graph_description
+          ? toMetaDescription(blog.open_graph_description)
+          : undefined,
+        images: shareImage
+          ? [{ url: shareImage, width: 1200, height: 630, alt: blog.thumbnail_alt || blog.title }]
+          : undefined,
+      },
+      twitter: {
+        title: blog.twitter_title || undefined,
+        description: blog.twitter_description
+          ? toMetaDescription(blog.twitter_description)
+          : undefined,
+        images:
+          blog.twitter_image || shareImage
+            ? [(blog.twitter_image || shareImage) as string]
+            : undefined,
+      },
     });
   } catch {
     return genMeta({
@@ -41,10 +100,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-// Only pre-generated slugs may render — anything else gets a real 404 at
-// the routing level. notFound() inside a dynamic page renders the 404 UI
-// but still answers 200 in production (Next.js limitation).
-export const dynamicParams = false;
+// New CMS posts must appear without a redeploy, so unknown slugs render on
+// demand (ISR). A truly-invalid slug renders the 404 UI with noindex
+// metadata, so it can never be indexed despite the streamed 200 status —
+// a documented Next.js limitation with no routing-level alternative.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
@@ -70,6 +130,12 @@ export default async function BlogDetailPage({ params }: Props) {
 
   if (!blog) notFound();
 
+  // The CMS doesn't supply Article schema — build it so posts qualify for
+  // rich results. CMS-provided schema wins when it exists.
+  if (!blog.blog_schema) {
+    blog.blog_schema = buildArticleSchema(blog);
+  }
+
   try {
     const response = await fetchBlogs({ limit: 100 });
     latestPosts = response.data.filter((b) => b.slug !== slug).slice(0, 3);
@@ -79,7 +145,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <div className="boxed_wrapper">
-      <Layout headerStyle={3} footerStyle={1} breadcrumbTitle="Blog" breadcrumbBg={blog.thumbnail || undefined}>
+      <Layout headerStyle={3} footerStyle={1} breadcrumbTitle={blog.title} breadcrumbSmall breadcrumbBg={blog.thumbnail || undefined}>
         {blog.blog_schema && (
           <script
             type="application/ld+json"
@@ -124,7 +190,6 @@ export default async function BlogDetailPage({ params }: Props) {
                       )}
                       <div className="lower-content">
                         {blog.read_time && <span className="comment-box">{blog.read_time} min read</span>}
-                        <h3>{blog.title}</h3>
                         <ul className="post-info clearfix">
                           <li><i className="icon-59"></i>{formatDate(blog.published_at || blog.created_at)}</li>
                           {blog.wehoware_blog_categories && (
@@ -145,8 +210,8 @@ export default async function BlogDetailPage({ params }: Props) {
                     <div className="post-share-option mb_60">
                       <ul className="post-tags clearfix">
                         <li><h4>Tags:</h4></li>
-                        {blog.tags.map((tag: string, index: number) => (
-                          <li key={index}><Link href="/blog">{tag}</Link></li>
+                        {blog.tags.map((tag: string) => (
+                          <li key={tag}><Link href="/blog">{tag}</Link></li>
                         ))}
                       </ul>
                       {blog.allow_social_share && (

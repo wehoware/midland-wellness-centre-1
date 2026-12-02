@@ -69,7 +69,7 @@ export default function Navbar() {
   const getDropdownItems = (item: NavigationItem) => {
     if (item.href === "/services" && services.length > 0) {
       return services.map((svc) => ({
-        name: svc.wehoware_service_categories?.name || svc.title,
+        name: svc.title.replace(/\s+in\s+Scarborough\s*$/i, ""),
         href: `/services/${svc.slug}`,
       }));
     }

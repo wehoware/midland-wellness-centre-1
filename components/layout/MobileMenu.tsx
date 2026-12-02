@@ -64,7 +64,7 @@ export default function MobileMenu({ isSidebar, handleMobileMenu, handleSidebar 
                   <ul>
                     {services.map((svc) => (
                       <li key={svc.id}>
-                        <Link href={`/services/${svc.slug}`}>{svc.wehoware_service_categories?.name || svc.title}</Link>
+                        <Link href={`/services/${svc.slug}`}>{svc.title.replace(/\s+in\s+Scarborough\s*$/i, "")}</Link>
                       </li>
                     ))}
                   </ul>

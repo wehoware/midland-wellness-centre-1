@@ -7,6 +7,49 @@ function toAbsoluteUrl(path?: string): string | undefined {
   return `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+const META_DESCRIPTION_MAX_LENGTH = 160;
+
+/** Strip HTML tags and collapse whitespace — CMS fields are HTML but meta tags must be plain text. */
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Plain-text, length-capped string suitable for meta descriptions. */
+export function toMetaDescription(htmlOrText: string): string {
+  const text = stripHtml(htmlOrText);
+  if (text.length <= META_DESCRIPTION_MAX_LENGTH) return text;
+  const cut = text.slice(0, META_DESCRIPTION_MAX_LENGTH - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length)}…`;
+}
+
+/**
+ * Trust a CMS-provided canonical only when it points at this site —
+ * a wrong canonical would hand our ranking signals to another domain.
+ */
+export function safeCanonical(cmsCanonical: string | null | undefined, fallbackPath: string): string {
+  if (cmsCanonical) {
+    try {
+      const url = new URL(cmsCanonical);
+      const siteHost = new URL(SITE_URL).hostname.replace(/^www\./, "");
+      if (url.hostname.replace(/^www\./, "") === siteHost) {
+        return url.pathname + url.search;
+      }
+    } catch {
+      // fall through to the safe fallback
+    }
+  }
+  return fallbackPath;
+}
+
 interface SEOConfig {
   title: string;
   description: string;

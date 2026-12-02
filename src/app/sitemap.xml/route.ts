@@ -7,7 +7,14 @@ export async function GET() {
   const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString().split('T')[0];
 
-  const staticPages = [
+  interface SitemapEntry {
+    url: string;
+    lastmod?: string;
+    changeFrequency: string;
+    priority: number;
+  }
+
+  const staticPages: SitemapEntry[] = [
     { url: `${baseUrl}/`, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/contact-us`, changeFrequency: 'monthly', priority: 0.8 },
@@ -16,35 +23,42 @@ export async function GET() {
     { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.7 },
   ];
 
-  // Dynamic service pages — remote API with local fallback
-  let serviceSlugs: string[] = [];
+  // Dynamic service pages — remote API with local fallback.
+  // lastmod uses the CMS updated_at timestamp so Google can trust it.
+  let services: { slug: string; updated_at?: string }[] = [];
   try {
     const response = await fetchServices({ limit: 100 });
-    serviceSlugs = response.data.map((s) => s.slug).filter(Boolean);
+    services = response.data
+      .filter((s) => s.slug)
+      .map((s) => ({ slug: s.slug, updated_at: s.updated_at }));
   } catch {
-    serviceSlugs = [];
+    services = [];
   }
-  if (serviceSlugs.length === 0) {
-    serviceSlugs = getLocalServices().map((s) => s.slug);
+  if (services.length === 0) {
+    services = getLocalServices().map((s) => ({ slug: s.slug }));
   }
 
   // Dynamic blog posts
-  let blogSlugs: string[] = [];
+  let blogs: { slug: string; updated_at?: string }[] = [];
   try {
     const response = await fetchBlogs({ limit: 100 });
-    blogSlugs = response.data.map((b) => b.slug).filter(Boolean);
+    blogs = response.data
+      .filter((b) => b.slug)
+      .map((b) => ({ slug: b.slug, updated_at: b.updated_at }));
   } catch {
-    blogSlugs = [];
+    blogs = [];
   }
 
-  const dynamicPages = [
-    ...serviceSlugs.map((slug) => ({
-      url: `${baseUrl}/services/${slug}`,
+  const dynamicPages: SitemapEntry[] = [
+    ...services.map((s) => ({
+      url: `${baseUrl}/services/${s.slug}`,
+      lastmod: s.updated_at,
       changeFrequency: 'monthly',
       priority: 0.8,
     })),
-    ...blogSlugs.map((slug) => ({
-      url: `${baseUrl}/blog/${slug}`,
+    ...blogs.map((b) => ({
+      url: `${baseUrl}/blog/${b.slug}`,
+      lastmod: b.updated_at,
       changeFrequency: 'monthly',
       priority: 0.6,
     })),
@@ -55,14 +69,17 @@ export async function GET() {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages
-  .map(
-    (page) => `  <url>
+  .map((page) => {
+    const lastmod = page.lastmod
+      ? new Date(page.lastmod).toISOString().split('T')[0]
+      : currentDate;
+    return `  <url>
     <loc>${page.url}</loc>
-    <lastmod>${currentDate}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changeFrequency}</changefreq>
     <priority>${page.priority}</priority>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>`;
 

@@ -4,13 +4,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import StickySidebar from "../../../../components/elements/StickySidebar";
 import { fetchServiceBySlug, fetchServices } from "@/lib/api";
-import { getLocalServiceDetail, getLocalServices } from "@/lib/localServices";
-import { generateMetadata as genMeta, defaultSEO } from "@/utils/metadata";
+import {
+  buildFaqSchema,
+  getLocalServiceDetail,
+  getLocalServiceFaqs,
+  getLocalServices,
+} from "@/lib/localServices";
+import {
+  generateMetadata as genMeta,
+  defaultSEO,
+  safeCanonical,
+  toMetaDescription,
+  stripHtml,
+} from "@/utils/metadata";
 import type { Metadata } from "next";
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, "");
-}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,12 +27,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const service = await fetchServiceBySlug(slug);
+    const shareImage = service.open_graph_image || service.thumbnail;
     return genMeta({
       ...defaultSEO,
       title: service.meta_title || `${service.title} | Midland Wellness Centre`,
-      description: service.meta_description || service.description || "",
+      description:
+        service.meta_description ||
+        (service.description ? toMetaDescription(service.description) : ""),
       keywords: service.meta_keywords || "",
-      canonical: service.canonical_url || `/services/${slug}`,
+      canonical: safeCanonical(service.canonical_url, `/services/${slug}`),
+      openGraph: {
+        title: service.open_graph_title || undefined,
+        description: service.open_graph_description
+          ? toMetaDescription(service.open_graph_description)
+          : undefined,
+        images: shareImage
+          ? [{ url: shareImage, width: 1200, height: 630, alt: service.thumbnail_alt || service.title }]
+          : undefined,
+      },
+      twitter: {
+        title: service.twitter_title || undefined,
+        description: service.twitter_description
+          ? toMetaDescription(service.twitter_description)
+          : undefined,
+        images:
+          service.twitter_image || shareImage
+            ? [(service.twitter_image || shareImage) as string]
+            : undefined,
+      },
     });
   } catch {
     const local = getLocalServiceDetail(slug);
@@ -33,15 +62,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return genMeta({
       ...defaultSEO,
       title: local.meta_title || `${local.title} | Midland Wellness Centre`,
-      description: local.meta_description || local.description || "",
+      description:
+        local.meta_description ||
+        (local.description ? toMetaDescription(local.description) : ""),
       canonical: `/services/${slug}`,
     });
   }
 }
 
-// Only pre-generated slugs may render — anything else gets a real 404
-// instead of an ISR-cached not-found page served with status 200.
-export const dynamicParams = false;
+// New CMS content must appear without a redeploy, so unknown slugs render
+// on demand (ISR). A truly-invalid slug renders the 404 UI with noindex
+// metadata, so it can never be indexed despite the streamed 200 status —
+// a documented Next.js limitation with no routing-level alternative.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
@@ -72,6 +105,15 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   if (!service) notFound();
 
+  // The CMS has no FAQs yet — fall back to curated per-service FAQs so the
+  // page still earns FAQ rich results. CMS FAQs win as soon as they exist.
+  if (!service.faqs || service.faqs.length === 0) {
+    service.faqs = getLocalServiceFaqs(slug);
+  }
+  if (!service.faq_schema) {
+    service.faq_schema = buildFaqSchema(service.faqs);
+  }
+
   try {
     const response = await fetchServices({ limit: 100 });
     otherServices = response.data.filter((s) => s.slug !== slug);
@@ -79,7 +121,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     otherServices = getLocalServices().filter((s) => s.slug !== slug);
   }
 
-  const fallbackImage = "/assets/images/service/physiotherapy2.webp";
+
 
   return (
     <div className="boxed_wrapper">
@@ -136,7 +178,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     <div className="faq-section mb_30">
                       <h3 className="mb_20">Frequently Asked Questions</h3>
                       <div className="accordion-box">
-                        {service.faqs.map((faq, index) => (
+                        {service.faqs.map((faq) => (
                           <div className="accordion-item" key={faq.id}>
                             <div className="accordion-title">
                               <h4>{faq.question}</h4>
