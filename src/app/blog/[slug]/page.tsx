@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cta from "../../../../components/sections/home/Cta";
 import StickySidebar from "../../../../components/elements/StickySidebar";
-import { fetchBlogBySlug, fetchBlogs, BlogItem, BlogDetail } from "@/lib/api";
+import { fetchBlogBySlug, fetchBlogs, BlogItem, BlogDetail, CmsNotFoundError } from "@/lib/api";
 import {
   generateMetadata as genMeta,
   defaultSEO,
@@ -124,8 +124,12 @@ export default async function BlogDetailPage({ params }: Props) {
 
   try {
     blog = await fetchBlogBySlug(slug);
-  } catch {
-    blog = null;
+  } catch (err) {
+    if (err instanceof CmsNotFoundError) notFound();
+    // Transient CMS failure — rethrow so the request errors out instead of
+    // caching a wrong 404/noindex on a valid post. Next.js does not cache
+    // error renders, so the next visit retries the CMS fresh.
+    throw err;
   }
 
   if (!blog) notFound();

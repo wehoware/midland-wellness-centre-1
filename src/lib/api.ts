@@ -1,6 +1,29 @@
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://www.app.wehoware.ca/api/public";
 const CLIENT_ID = "61132aab-628b-44db-ac60-455914ec31ba";
 
+/**
+ * The CMS confirmed the content does not exist (HTTP 404, or absent from the
+ * list endpoint). Safe to render as a cached 404 — it is genuinely missing.
+ */
+export class CmsNotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "CmsNotFoundError";
+  }
+}
+
+/**
+ * The CMS could not be queried reliably — network failure, 5xx, timeout, or
+ * malformed response. The content might exist; retrying may succeed. Never
+ * render this as a cached 404: a transient hiccup must not stick to a valid URL.
+ */
+export class CmsTransientError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "CmsTransientError";
+  }
+}
+
 export interface ServiceItem {
   id: string;
   client_id: string;
@@ -155,7 +178,7 @@ export async function fetchServices(params?: {
 }
 
 export async function fetchServiceBySlug(slug: string): Promise<ServiceDetail> {
-  // Try the dedicated slug endpoint first.
+  // Try the dedicated slug endpoint first — it carries schemas/FAQs the list lacks.
   try {
     const res = await fetch(
       `${API_BASE}/services/${slug}?clientId=${CLIENT_ID}`,
@@ -174,27 +197,38 @@ export async function fetchServiceBySlug(slug: string): Promise<ServiceDetail> {
         return item;
       }
     }
+    // 404 here is a strong signal, but the list lookup below is the final
+    // authority — a freshly-published service can briefly 404 on one endpoint
+    // while the CMS state propagates.
   } catch {
-    // fall through to list lookup
+    // Network/parse failure — fall through to the list lookup.
   }
 
   // Fallback: fetch the full list and match by slug.
-  const listRes = await fetch(
-    `${API_BASE}/services?clientId=${CLIENT_ID}&limit=100`,
-    { next: { revalidate: 3600 } } as RequestInit
-  );
-
-  if (!listRes.ok) {
-    throw new Error(`Failed to fetch service: ${listRes.status}`);
+  let listJson: unknown;
+  try {
+    const listRes = await fetch(
+      `${API_BASE}/services?clientId=${CLIENT_ID}&limit=100`,
+      { next: { revalidate: 3600 } } as RequestInit
+    );
+    if (!listRes.ok) {
+      throw new CmsTransientError(`Services list unavailable: HTTP ${listRes.status}`);
+    }
+    listJson = await listRes.json();
+  } catch (err) {
+    if (err instanceof CmsTransientError) throw err;
+    throw new CmsTransientError(
+      `Services list unreachable: ${err instanceof Error ? err.message : String(err)}`
+    );
   }
 
-  const listJson = await listRes.json();
-  const match = (listJson.data || []).find(
+  const match = ((listJson as { data?: ServiceItem[] }).data || []).find(
     (s: ServiceItem) => s.slug === slug
   );
 
   if (!match) {
-    throw new Error(`Service not found for slug: ${slug}`);
+    // The list endpoint is healthy and the slug is genuinely absent.
+    throw new CmsNotFoundError(`Service not found for slug: ${slug}`);
   }
 
   const detail = match as ServiceDetail;
@@ -321,9 +355,9 @@ export async function fetchBlogs(params?: {
 }): Promise<BlogsResponse> {
   const searchParams = new URLSearchParams();
   searchParams.set("clientId", CLIENT_ID);
-  // Default to FIFO: oldest posts first.
+  // Blog convention: newest posts first.
   searchParams.set("sortBy", "created_at");
-  searchParams.set("sortOrder", "asc");
+  searchParams.set("sortOrder", "desc");
 
   if (params) {
     if (params.page) searchParams.set("page", String(params.page));
@@ -336,7 +370,9 @@ export async function fetchBlogs(params?: {
   }
 
   const res = await fetch(`${API_BASE}/blogs?${searchParams.toString()}`, {
-    next: { revalidate: 3600 },
+    // 15 minutes — short enough that freshly-published posts surface in the
+    // blog index quickly, long enough to shield the CMS from request volume.
+    next: { revalidate: 900 },
   } as RequestInit);
 
   if (!res.ok) {
@@ -354,10 +390,10 @@ export async function fetchBlogs(params?: {
         ? json.blogs
         : [];
 
-  // Safety net: ensure FIFO ordering even if the API ignores sort params.
+  // Safety net: enforce newest-first even if the API ignores sort params.
   data.sort(
     (a: BlogItem, b: BlogItem) =>
-      new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 
   const pagination: Pagination = json.pagination || {
@@ -378,7 +414,7 @@ export async function fetchBlogs(params?: {
 }
 
 export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
-  // Try the dedicated slug endpoint first.
+  // Try the dedicated slug endpoint first — it carries schemas/FAQs the list lacks.
   try {
     const res = await fetch(
       `${API_BASE}/blogs/${slug}?clientId=${CLIENT_ID}`,
@@ -404,38 +440,52 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
         return item;
       }
     }
+    // 404 here is a strong signal, but the list lookup below is the final
+    // authority — a freshly-published post can briefly 404 on one endpoint
+    // while the CMS state propagates.
   } catch {
-    // fall through to list lookup
+    // Network/parse failure — fall through to the list lookup.
   }
 
   // Fallback: fetch the full list and match by slug.
-  const listRes = await fetch(
-    `${API_BASE}/blogs?clientId=${CLIENT_ID}&limit=100`,
-    { next: { revalidate: 3600 } } as RequestInit
-  );
-
-  if (!listRes.ok) {
-    throw new Error(`Failed to fetch blog: ${listRes.status}`);
+  let listJson: unknown;
+  try {
+    const listRes = await fetch(
+      `${API_BASE}/blogs?clientId=${CLIENT_ID}&limit=100`,
+      { next: { revalidate: 3600 } } as RequestInit
+    );
+    if (!listRes.ok) {
+      throw new CmsTransientError(`Blogs list unavailable: HTTP ${listRes.status}`);
+    }
+    listJson = await listRes.json();
+  } catch (err) {
+    if (err instanceof CmsTransientError) throw err;
+    throw new CmsTransientError(
+      `Blogs list unreachable: ${err instanceof Error ? err.message : String(err)}`
+    );
   }
 
-  const listJson = await listRes.json();
+  const listJsonTyped = listJson as { data?: BlogItem[]; blogs?: BlogItem[] };
   const list = Array.isArray(listJson)
-    ? listJson
-    : Array.isArray(listJson.data)
-      ? listJson.data
-      : Array.isArray(listJson.blogs)
-        ? listJson.blogs
+    ? (listJson as BlogItem[])
+    : Array.isArray(listJsonTyped.data)
+      ? listJsonTyped.data
+      : Array.isArray(listJsonTyped.blogs)
+        ? listJsonTyped.blogs
         : [];
   const match = list.find((b: BlogItem) => b.slug === slug);
 
   if (!match) {
-    throw new Error(`Blog not found for slug: ${slug}`);
+    // The list endpoint is healthy and the slug is genuinely absent.
+    throw new CmsNotFoundError(`Blog not found for slug: ${slug}`);
   }
 
   const detail = match as BlogDetail;
   detail.blog_schema = detail.blog_schema ?? null;
   detail.breadcrumb_schema = detail.breadcrumb_schema ?? null;
   detail.faq_schema = detail.faq_schema ?? null;
+  detail.related_services = detail.related_services ?? [];
+  detail.faqs = detail.faqs ?? [];
   return detail;
 }
 

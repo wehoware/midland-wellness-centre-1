@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import StickySidebar from "../../../../components/elements/StickySidebar";
-import { fetchServiceBySlug, fetchServices } from "@/lib/api";
+import { fetchServiceBySlug, fetchServices, CmsNotFoundError } from "@/lib/api";
 import {
   buildFaqSchema,
   getLocalServiceDetail,
@@ -99,8 +99,16 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   try {
     service = await fetchServiceBySlug(slug);
-  } catch {
+  } catch (err) {
     service = getLocalServiceDetail(slug);
+    if (!service) {
+      if (err instanceof CmsNotFoundError) notFound();
+      // Transient CMS failure and no local fallback for this slug — rethrow
+      // so the request errors out instead of caching a wrong 404/noindex on
+      // a service that may actually exist. Error renders are not cached,
+      // so the next visit retries the CMS fresh.
+      throw err;
+    }
   }
 
   if (!service) notFound();
