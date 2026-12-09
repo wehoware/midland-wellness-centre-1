@@ -71,10 +71,6 @@ export default function Header1({
                   <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
                 </li>
                 <li>
-                  <i className="icon-2"></i>
-                  <Link href="/appointments">Pay your bill</Link>
-                </li>
-                <li>
                   <i className="icon-3"></i>
                   Open Hours: <span>{formatBusinessHours(BUSINESS_HOURS)}</span>
                 </li>
