@@ -3,6 +3,11 @@ import { SITE_URL } from '@/lib/site';
 import { fetchServices, fetchBlogs } from '@/lib/api';
 import { getLocalServices } from '@/lib/localServices';
 
+// Regenerate at most every 15 minutes so newly-published CMS content is
+// guaranteed to appear in the sitemap quickly — the main way Google
+// discovers new URLs on a small site.
+export const revalidate = 900;
+
 export async function GET() {
   const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString().split('T')[0];
