@@ -43,14 +43,17 @@ export async function GET() {
     services = getLocalServices().map((s) => ({ slug: s.slug }));
   }
 
-  // Dynamic blog posts
+  // Dynamic blog posts. On transient CMS failure, rethrow so ISR keeps
+  // serving the last good sitemap — regenerating without blog URLs teaches
+  // Google the posts are gone. Only tolerate failure at build time.
   let blogs: { slug: string; updated_at?: string }[] = [];
   try {
     const response = await fetchBlogs({ limit: 100 });
     blogs = response.data
       .filter((b) => b.slug)
       .map((b) => ({ slug: b.slug, updated_at: b.updated_at }));
-  } catch {
+  } catch (err) {
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw err;
     blogs = [];
   }
 
